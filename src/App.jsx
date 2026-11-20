@@ -289,6 +289,14 @@ function About() {
           <p>Student · Developer in progress</p>
         </div>
         <div className="about__content">
+          <div className="about__photo">
+          <img
+            src="/images/profile.jpg"
+            alt="Portrait of Zheng Chengchao"
+            loading="lazy"
+          />
+          </div>
+          <div className="about__text">
           <h2 id="about-title">
             Technical problem-solving,
             <span> shaped by creativity.</span>
@@ -308,6 +316,7 @@ function About() {
             Explore my focus areas
             <span aria-hidden="true">↑</span>
           </a>
+          </div>
         </div>
       </div>
     </section>
@@ -333,18 +342,34 @@ function Footer({ onNavigate }) {
         </p>
       </div>
 
-      <div className="shell contact-list" aria-label="Contact placeholders">
+      <div className="shell contact-list" aria-label="Contact information">
         <div className="contact-item">
           <span>Email</span>
-          <strong>[Email address to add]</strong>
+          <a href="mailto:zhengchengchao07@gmail.com">
+            zhengchengchao07@gmail.com
+          </a>
         </div>
+
         <div className="contact-item">
           <span>LinkedIn</span>
-          <strong>[LinkedIn URL to add]</strong>
+          <a
+            href="https://www.linkedin.com/in/zhengchengchao"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            linkedin.com/in/zhengchengchao
+          </a>
         </div>
+
         <div className="contact-item">
           <span>GitHub</span>
-          <strong>[GitHub URL to add]</strong>
+          <a
+            href="https://github.com/ZhengChengchao"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            github.com/ZhengChengchao
+          </a>
         </div>
       </div>
 
