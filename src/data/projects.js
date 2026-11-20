@@ -1,4 +1,3 @@
-
 const pendingField = (label, guidance, type = 'text', value = null) => ({
   status: 'pending',
   label,
@@ -130,12 +129,12 @@ const campusCycleProject = {
 
   summary: readyField(
     'Project summary',
-    'A second-hand marketplace for Republic Polytechnic students to buy, sell and exchange course-related items.',
+    'A student marketplace that makes it easier to give pre-owned items a second life.',
   ),
 
   thumbnail: readyField(
     'Project thumbnail',
-    '/images/projects/campuscycle/campuscycle-overview.webp',
+    '/images/projects/campuscycle/campuscycle-overview.png',
     'media',
   ),
 
@@ -145,15 +144,15 @@ const campusCycleProject = {
 
     overview: readyField(
       'Project overview',
-      'CampusCycle is a team-developed second-hand marketplace for Republic Polytechnic students. It helps students list, find and exchange items such as textbooks, tools and course materials. The platform supports reuse and aims to reduce unnecessary spending and waste.',
+      'CampusCycle is a second-hand marketplace my team developed for Republic Polytechnic students. Students can browse, sell and reserve pre-owned items such as textbooks and study equipment. Our aim was to make useful items more affordable while encouraging students to reuse what they already have.',
     ),
 
     objectives: readyField(
       'Objectives',
       [
-        'Allow RP students to browse and exchange pre-owned course-related items.',
-        'Provide a structured reservation and meetup process for buyers and sellers.',
-        'Maintain accurate product availability and transaction records throughout the exchange.',
+        'Make it easier for students to find and sell useful pre-owned items.',
+        'Help buyers and sellers arrange meetups and complete exchanges smoothly.',
+        'Keep item availability and past transactions clear and accurate.',
       ],
       'list',
     ),
@@ -163,12 +162,12 @@ const campusCycleProject = {
     roleAndContributions: readyField(
       'My role and contributions',
       [
-        'Developed the reservation workflow, including reservations created from product details and the shopping cart.',
-        'Implemented seller meetup proposals, buyer confirmation and seller completion actions.',
-        'Handled reservation cancellations and rejections with stock restoration safeguards.',
-        'Developed reservation details and completed purchase/sales history.',
-        'Integrated reservation history with a teammate’s rating functionality.',
-        'Contributed to shared navigation, filters and footer consistency during final integration.',
+        'Built the reservation feature so buyers could reserve items from a product page or their shopping cart.',
+        'Enabled sellers to suggest meetup arrangements, buyers to confirm them and sellers to mark exchanges as complete.',
+        'Added cancellation and rejection options that correctly return reserved items to the available stock.',
+        'Created reservation details and transaction histories so users could keep track of their purchases and sales.',
+        'Worked with a teammate to connect completed transactions with the rating feature.',
+        'Helped make the navigation, filters and footer more consistent across the website.',
       ],
       'list',
     ),
@@ -195,24 +194,24 @@ const campusCycleProject = {
       'Development process',
       [
         {
-          title: 'Plan the Reservation Workflow',
+          title: 'Plan the Buying and Selling Journey',
           description:
-            'Defined the reservation statuses and the actions available to buyers and sellers. The process covers reservation requests, meetup proposals, confirmation, completion, cancellation and rejection.',
+            'Planned what buyers and sellers needed to do at each stage, from reserving an item to arranging a meetup and completing or cancelling the exchange.',
         },
         {
-          title: 'Implement Reservation Creation',
+          title: 'Build the Reservation Feature',
           description:
-            'Developed reservation handling for product details and cart entry points. Added validation for product availability, quantity and user ownership.',
+            'Built the option to reserve items from product pages and the shopping cart. Added checks to make sure the item was available and the request was valid.',
         },
         {
-          title: 'Develop Meetup and Status Actions',
+          title: 'Support Meetups and Updates',
           description:
-            'Implemented seller meetup proposals, buyer confirmation, reservation cancellation, seller rejection and transaction completion, with role and status restrictions.',
+            'Added the steps for sellers to suggest a meetup, buyers to confirm it and sellers to complete the exchange. Also handled cancellations and rejected requests.',
         },
         {
-          title: 'Integrate and Refine',
+          title: 'Connect Features and Improve Consistency',
           description:
-            'Connected completed reservations with transaction history and the rating feature. Helped improve shared navigation and interface consistency during team integration.',
+            'Connected completed exchanges to purchase and sales history and a teammate’s rating feature. Helped ensure the website looked and worked consistently across different pages.',
         },
       ],
       'process',
@@ -225,21 +224,21 @@ const campusCycleProject = {
       [
         {
           challenge:
-            'Preventing Overselling When Stock Was Limited',
+            'Keeping Item Availability Accurate',
           solution:
-            'Used a conditional MySQL stock UPDATE and checked affectedRows before inserting a reservation. This ensured that a reservation could proceed only when sufficient stock was available.',
+            'An item could be requested by more than one buyer. I added availability checks so reservations would only go through when enough stock remained.',
         },
         {
           challenge:
-            'Avoiding Duplicate Stock Restoration',
+            'Handling Cancellations Correctly',
           solution:
-            'Used shared cancellation and rejection logic with a stock_restored database guard. This prevented repeated requests from restoring the same reserved quantity more than once.',
+            'When a reservation was cancelled or rejected, the reserved quantity needed to become available again. I added safeguards to prevent the same quantity from being returned more than once.',
         },
         {
           challenge:
-            'Protecting Reservations from Unauthorised Actions',
+            'Making Sure Users Could Only Manage Their Own Reservations',
           solution:
-            'Used session-based user IDs and role/status checks in database queries to ensure that buyers and sellers could only perform permitted actions on their reservations.',
+            'Buyers and sellers have different responsibilities. I added checks to ensure each person could only take actions they were allowed to perform on a reservation.',
         },
       ],
       'pairs',
@@ -254,37 +253,37 @@ const campusCycleProject = {
           src: '/images/projects/campuscycle/campuscycle-reservation-requested.webp',
           alt: 'Buyer reservation request details',
           caption:
-            'Reservation Requested — A new reservation is created with the Requested status.',
+            'Reservation request — A buyer reserves an item and can view the request details.',
         },
         {
           src: '/images/projects/campuscycle/campuscycle-meetup-proposal-form.webp',
           alt: 'Seller meetup proposal form',
           caption:
-            'Meetup Arrangement — The seller selects a date, time and campus location.',
+            'Arranging a meetup — The seller suggests a date, time and place on campus.',
         },
         {
           src: '/images/projects/campuscycle/campuscycle-meetup-proposed.webp',
           alt: 'Reservation after seller meetup proposal',
           caption:
-            'Meetup Proposed — The seller has sent the meeting details to the buyer.',
+            'Meetup proposed — The buyer can review the suggested arrangements.',
         },
         {
           src: '/images/projects/campuscycle/campuscycle-buyer-confirmation.webp',
           alt: 'Buyer confirmation of meetup',
           caption:
-            'Buyer Confirmation — The buyer reviews and accepts the proposed meetup.',
+            'Buyer confirmation — The buyer accepts the proposed meetup.',
         },
         {
           src: '/images/projects/campuscycle/campuscycle-transaction-completed.webp',
           alt: 'Completed CampusCycle transaction',
           caption:
-            'Transaction Completed — The seller marks the exchange as completed.',
+            'Exchange completed — The seller confirms the handover is finished.',
         },
         {
           src: '/images/projects/campuscycle/campuscycle-reservation-statuses.webp',
           alt: 'CampusCycle reservation status list',
           caption:
-            'Reservation Management — Different reservation statuses are displayed in one list.',
+            'Reservation history — Users can track requests at different stages.',
         },
       ],
       'gallery',
@@ -293,9 +292,9 @@ const campusCycleProject = {
 
     // 06. PROJECT LINKS
 
-    demoVideo: pendingField(
+    demoVideo: readyField(
       'Demo video',
-      'Record a demonstration of CampusCycle and add its video URL.',
+      '/videos/campuscycle/campuscycle-demo.mp4',
       'link',
     ),
 
@@ -310,9 +309,9 @@ const campusCycleProject = {
     aiAssistanceAndReferences: readyField(
       'AI assistance and references',
       [
-        'AI coding tools assisted with the initial implementation and review of reservation routes. The suggestions were adapted to use session-based ownership checks, conditional stock updates and the existing application structure.',
-        'Project evidence: C237 CA2 Team Development Journal and Team 1 CampusCycle presentation.',
-        'CampusCycle was developed as a team project. Other members were primarily responsible for product listings, authentication, cart, reporting and rating features.',
+        'AI coding tools were used to help draft and review parts of the reservation feature. I adapted the suggestions to fit our project and added checks for item availability and user permissions.',
+        'Supporting evidence: C237 CA2 Team Development Journal and CampusCycle team presentation.',
+        'This was a team project. My main responsibility was the reservation feature, while teammates worked on other features such as product listings, user accounts, the shopping cart, reports and ratings.',
       ],
       'list',
     ),
