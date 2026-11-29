@@ -134,7 +134,7 @@ const campusCycleProject = {
 
   thumbnail: readyField(
     'Project thumbnail',
-    '/images/projects/campuscycle/campuscycle-overview.png',
+    '/images/projects/campuscycle/campuscycle-overview.webp',
     'media',
   ),
 
