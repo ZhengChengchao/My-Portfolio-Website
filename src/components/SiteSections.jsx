@@ -1,0 +1,354 @@
+import { useEffect, useRef, useState } from 'react'
+import { Link, NavLink } from 'react-router-dom'
+import monogramUrl from '../../portfolio_logo.png'
+import ProjectCard from './ProjectCard.jsx'
+import { projects, isFieldReady } from '../data/projects.js'
+
+const focusAreas = [
+  {
+    number: '01',
+    title: 'Development',
+    detail: 'Add the languages, frameworks and development tools you want recruiters to see.',
+  },
+  {
+    number: '02',
+    title: 'Design & UX',
+    detail: 'Add the design tools, methods and user-experience skills supported by your work.',
+  },
+  {
+    number: '03',
+    title: 'AI, Data & Automation',
+    detail: 'Add the platforms, workflows and technical skills supported by your projects.',
+  },
+]
+
+function Monogram({ compact = false }) {
+  return (
+    <span className={`monogram ${compact ? 'monogram--compact' : ''}`}>
+      <img src={monogramUrl} alt="ZC monogram" />
+    </span>
+  )
+}
+
+function ArrowIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 20 20">
+      <path d="M5 15 15 5M7 5h8v8" />
+    </svg>
+  )
+}
+
+export function Header() {
+  const [menuOpen, setMenuOpen] = useState(false)
+  const menuButtonRef = useRef(null)
+
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key !== 'Escape') return
+
+      if (menuOpen) {
+        setMenuOpen(false)
+        menuButtonRef.current?.focus()
+      }
+    }
+
+    const handleResize = () => {
+      if (window.innerWidth > 860) setMenuOpen(false)
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    window.addEventListener('resize', handleResize)
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+      window.removeEventListener('resize', handleResize)
+    }
+  }, [menuOpen])
+
+  const closeNavigation = () => {
+    setMenuOpen(false)
+  }
+
+
+  return (
+    <header className="site-header">
+      <div className="site-header__inner shell">
+        <Link className="brand" to="/" onClick={closeNavigation}>
+          <Monogram compact />
+          <span className="brand__name">Zheng Chengchao</span>
+        </Link>
+
+        <button
+          className={`menu-toggle ${menuOpen ? 'is-active' : ''}`}
+          type="button"
+          ref={menuButtonRef}
+          aria-controls="primary-navigation"
+          aria-expanded={menuOpen}
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          onClick={() => {
+            setMenuOpen((current) => !current)
+          }}
+        >
+          <span />
+          <span />
+        </button>
+
+        <nav
+          className={`primary-nav ${menuOpen ? 'is-open' : ''}`}
+          id="primary-navigation"
+          aria-label="Primary navigation"
+        >
+          {[['/', 'Home'], ['/about', 'About'], ['/portfolio', 'Portfolio'], ['/contact', 'Contact']].map(([path, label]) => (
+            <NavLink key={path} to={path} end={path === '/'} onClick={closeNavigation}
+              className={({ isActive }) => `primary-nav__link ${isActive ? 'is-current' : ''}`}>
+              {label}
+            </NavLink>
+          ))}
+        </nav>
+      </div>
+    </header>
+  )
+}
+
+export function Hero() {
+  return (
+    <section className="hero shell" id="home" aria-labelledby="hero-title">
+      <div className="hero__copy">
+        <p className="eyebrow"><span>01</span> Hello, I&apos;m</p>
+        <h1 id="hero-title">
+          Zheng Chengchao
+          <span>Aspiring full-stack developer</span>
+        </h1>
+        <p className="hero__intro">
+          A Year 2 Diploma in Information Technology student at Republic Polytechnic,
+          majoring in Full Stack Development.
+        </p>
+        <div className="hero__actions">
+          <Link className="button" to="/portfolio">
+            View featured work
+            <ArrowIcon />
+          </Link>
+          <Link className="text-link" to="/about">
+            More about me
+            <span aria-hidden="true">↓</span>
+          </Link>
+        </div>
+        <p className="hero__audience">
+          Portfolio for internship and entry-level development opportunities in Singapore.
+        </p>
+      </div>
+
+      <div className="hero-card" aria-label="Portfolio profile summary">
+        <div className="hero-card__grid" aria-hidden="true" />
+        <p className="hero-card__index" aria-hidden="true">ZC</p>
+        <div className="hero-card__logo">
+          <Monogram />
+        </div>
+        <div className="hero-card__details">
+          <p>Current direction</p>
+          <dl>
+            <div>
+              <dt>Programme</dt>
+              <dd>Diploma in Information Technology</dd>
+            </div>
+            <div>
+              <dt>Major</dt>
+              <dd>Full Stack Development</dd>
+            </div>
+            <div>
+              <dt>School</dt>
+              <dd>Republic Polytechnic</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function SectionHeading({ id, eyebrow, label, title, description }) {
+  return (
+    <div className="section-heading">
+      <p className="eyebrow"><span>{eyebrow}</span> {label}</p>
+      <div className="section-heading__row">
+        <h2 id={id}>{title}</h2>
+        <p>{description}</p>
+      </div>
+    </div>
+  )
+}
+
+export function Portfolio({ featured = false }) {
+  const [category, setCategory] = useState('All')
+  const categories = ['All', ...new Set(projects.map((project) => project.category))]
+  const visibleProjects = featured
+    ? projects.filter((project) => isFieldReady(project.title)).slice(0, 3)
+    : projects.filter((project) => category === 'All' || project.category === category)
+  return (
+    <section className="section section--surface" id="portfolio" aria-labelledby="portfolio-title">
+      <div className="shell">
+        <SectionHeading
+          id="portfolio-title"
+          eyebrow="02"
+          label="Selected overview"
+          title={featured ? 'Featured work' : 'Portfolio'}
+          description="Explore my academic projects, their development processes, technical challenges and my individual contributions."
+        />
+        {!featured && (
+          <nav className="category-filters" aria-label="Project categories">
+            {categories.map((label) => (
+              <button key={label} type="button" aria-pressed={category === label}
+                onClick={() => setCategory(label)}>{label}</button>
+            ))}
+          </nav>
+        )}
+        <div className="project-grid">
+          {visibleProjects.map((project) => (
+            <ProjectCard
+              key={project.id}
+              project={project}
+            />
+          ))}
+        </div>
+        {featured && <Link className="text-link portfolio-cta" to="/portfolio">View full Portfolio →</Link>}
+      </div>
+    </section>
+  )
+}
+
+export function Skills() {
+  return (
+    <section className="section skills shell" id="skills" aria-labelledby="skills-title">
+      <SectionHeading
+        id="skills-title"
+        eyebrow="03"
+        label="Current focus"
+        title="Technical Skills & Focus"
+        description="The structure is ready for verified skills and tools to be added alongside supporting project evidence."
+      />
+      <div className="focus-list">
+        {focusAreas.map((area) => (
+          <article className="focus-card" key={area.number}>
+            <p className="focus-card__number">{area.number}</p>
+            <div>
+              <h3>{area.title}</h3>
+              <p>{area.detail}</p>
+            </div>
+            <span className="focus-card__mark" aria-hidden="true">+</span>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+export function About() {
+  return (
+    <section className="section about" id="about" aria-labelledby="about-title">
+      <div className="shell about__grid">
+        <div className="about__aside">
+          <p className="eyebrow"><span>04</span> About me</p>
+          <p>Student · Developer in progress</p>
+        </div>
+        <div className="about__content">
+          <div className="about__photo">
+          <img
+            src="/images/profile.jpg"
+            alt="Portrait of Zheng Chengchao"
+            loading="lazy"
+          />
+          </div>
+          <div className="about__text">
+          <h2 id="about-title">
+            Technical problem-solving,
+            <span> shaped by creativity.</span>
+          </h2>
+          <p>
+            I am an Information Technology student developing my skills and experience
+            towards becoming a full-stack developer. I enjoy combining technical
+            problem-solving with creativity to develop practical and meaningful digital
+            solutions.
+          </p>
+          <ul className="about__facts" aria-label="Education overview">
+            <li><span>School</span> Republic Polytechnic</li>
+            <li><span>Year</span> Year 2</li>
+            <li><span>Major</span> Full Stack Development</li>
+          </ul>
+          <a className="text-link" href="#skills">
+            Explore my focus areas
+            <span aria-hidden="true">↑</span>
+          </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function ContactContent() {
+  return (
+    <section className="site-footer" id="contact" aria-label="Contact information">
+      <div className="shell site-footer__top">
+        <div>
+          <p className="eyebrow"><span>05</span> Contact</p>
+          <h2>Let&apos;s start with a hello.</h2>
+        </div>
+        <p className="site-footer__intro">
+          Connect with me about internship and entry-level development opportunities.
+        </p>
+      </div>
+
+      <div className="shell contact-list" aria-label="Contact information">
+        <div className="contact-item">
+          <span>Email</span>
+          <a href="mailto:zhengchengchao07@gmail.com">
+            zhengchengchao07@gmail.com
+          </a>
+        </div>
+
+        <div className="contact-item">
+          <span>LinkedIn</span>
+          <a
+            href="https://www.linkedin.com/in/zhengchengchao"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            linkedin.com/in/zhengchengchao
+          </a>
+        </div>
+
+        <div className="contact-item">
+          <span>GitHub</span>
+          <a
+            href="https://github.com/ZhengChengchao"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            github.com/ZhengChengchao
+          </a>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="shell site-footer__bottom">
+        <Link className="brand brand--footer" to="/">
+          <Monogram compact />
+          <span className="brand__name">Zheng Chengchao</span>
+        </Link>
+        <nav aria-label="Footer navigation">
+          <Link to="/">Home</Link>
+          <Link to="/about">About</Link>
+          <Link to="/portfolio">Portfolio</Link>
+          <Link to="/contact">Contact</Link>
+        </nav>
+        <p>© {new Date().getFullYear()} ZC Portfolio</p>
+      </div>
+    </footer>
+  )
+}
+

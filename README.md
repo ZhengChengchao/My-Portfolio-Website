@@ -23,8 +23,21 @@ npm run build
 - `src/data/projects.js` is the single source for project cards and Project Detail content. Pending fields are deliberately marked with `status: 'pending'`.
 - `src/components/ProjectCard.jsx` renders each reusable Portfolio card.
 - `src/components/ProjectDetail.jsx` renders the Project Detail sections and pending-content states.
-- `src/App.jsx` contains the shared navigation, Home sections, view state, focus areas and footer.
+- `src/App.jsx` defines the routes and shared layout using React Router.
+- `src/pages/` contains Home, About, Portfolio, Contact and Project Detail page components.
+- `src/components/SiteSections.jsx` contains the reused header, footer and content sections.
 - `src/styles.css` contains the colour system, typography, component styling and responsive breakpoints.
 - `portfolio_logo.png` is the original ZC monogram used by the interface and browser icon.
 
 Project details, screenshots, skills and contact links are deliberately labelled as placeholders until verified content is available.
+
+## Page URLs and Vercel
+
+React Router displays `/`, `/about`, `/portfolio`, `/contact` and `/portfolio/:projectId`.
+`Link` changes pages without reloading; `NavLink` also highlights the active page.
+Project IDs come from `src/data/projects.js`. Browser Back and Forward use normal history.
+
+Set the Vercel project Root Directory to `portfolio-website` if deploying from the parent repository.
+Use the Vite preset, `npm run build`, and output directory `dist`.
+The route rewrites in `vercel.json` serve `index.html` when a project URL is opened or refreshed;
+image paths continue to serve their original files. Verify nested refreshes after deployment.

@@ -1,5 +1,6 @@
 
 import { useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { isFieldReady } from '../data/projects.js'
 import Lightbox from './Lightbox.jsx'
 
@@ -218,7 +219,7 @@ function ResourceCard({ field }) {
   )
 }
 
-function ProjectDetail({ project, onBack }) {
+function ProjectDetail({ project }) {
   const title = isFieldReady(project.title)
     ? project.title.value
     : `[${project.category} project title pending]`
@@ -229,14 +230,13 @@ function ProjectDetail({ project, onBack }) {
   return (
     <article className="project-detail">
       <div className="shell">
-        <button
+        <Link
           className="project-detail__back"
-          type="button"
-          onClick={onBack}
+          to="/portfolio"
         >
           <span aria-hidden="true">←</span>
           Back to Portfolio
-        </button>
+        </Link>
 
         <header className="project-detail__hero">
           <div className="project-detail__title-row">

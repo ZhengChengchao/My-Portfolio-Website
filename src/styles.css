@@ -308,7 +308,7 @@ svg {
 }
 
 .button svg,
-.project-card button svg {
+.project-card__footer a svg {
   width: 16px;
   height: 16px;
   fill: none;
@@ -735,7 +735,7 @@ svg {
   font-size: 0.68rem;
 }
 
-.project-card button {
+.project-card__footer a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -750,7 +750,7 @@ svg {
   transition: color 180ms ease;
 }
 
-.project-card button:hover {
+.project-card__footer a:hover {
   color: var(--accent);
 }
 
@@ -1342,6 +1342,43 @@ svg {
   border-radius: 50%;
   color: var(--muted);
   font-size: 1.25rem;
+}
+
+.category-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.page-intro {
+  padding-top: 48px;
+  padding-bottom: 32px;
+}
+
+.page-intro h1 {
+  margin: 0;
+  font-family: var(--heading);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+}
+
+.category-filters button {
+  padding: 12px 18px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.category-filters button[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.portfolio-cta {
+  margin-top: 28px;
 }
 
 .about {

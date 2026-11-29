@@ -1,6 +1,7 @@
+import { Link } from 'react-router-dom'
 import { isFieldReady } from '../data/projects.js'
 
-function ProjectCard({ project, onOpen }) {
+function ProjectCard({ project }) {
   const title = isFieldReady(project.title)
     ? project.title.value
     : `[${project.category} project title pending]`
@@ -41,10 +42,10 @@ function ProjectCard({ project, onOpen }) {
         <p>{summary}</p>
         <div className="project-card__footer">
           <span>{technologies}</span>
-          <button type="button" onClick={() => onOpen(project.id)}>
+          <Link to={`/portfolio/${project.id}`}>
             Open project
             <span aria-hidden="true">↗</span>
-          </button>
+          </Link>
         </div>
       </div>
     </article>
