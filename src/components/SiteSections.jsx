@@ -3,23 +3,13 @@ import { Link, NavLink } from 'react-router-dom'
 import monogramUrl from '../../portfolio_logo.png'
 import ProjectCard from './ProjectCard.jsx'
 import { projects, isFieldReady } from '../data/projects.js'
+import { skills } from '../data/skills.js'
 
 const focusAreas = [
-  {
-    number: '01',
-    title: 'Development',
-    detail: 'Add the languages, frameworks and development tools you want recruiters to see.',
-  },
-  {
-    number: '02',
-    title: 'Design & UX',
-    detail: 'Add the design tools, methods and user-experience skills supported by your work.',
-  },
-  {
-    number: '03',
-    title: 'AI, Data & Automation',
-    detail: 'Add the platforms, workflows and technical skills supported by your projects.',
-  },
+  { number: '01', title: 'Programming', detail: skills.programming.join(' · ') },
+  { number: '02', title: 'Web & Databases', detail: skills.webAndDatabases.join(' · ') },
+  { number: '03', title: 'DevOps & Automation', detail: skills.devopsAndAutomation.join(' · ') },
+  { number: '04', title: 'Design', detail: skills.design.join(' · ') },
 ]
 
 function Monogram({ compact = false }) {
@@ -180,20 +170,20 @@ function SectionHeading({ id, eyebrow, label, title, description }) {
 
 export function Portfolio({ featured = false }) {
   const [category, setCategory] = useState('All')
-  const categories = ['All', ...new Set(projects.map((project) => project.category))]
+  const categories = ['All', ...new Set(projects.map((project) => project.filterLabel))]
   const visibleProjects = featured
     ? projects.filter((project) => isFieldReady(project.title)).slice(0, 3)
-    : projects.filter((project) => category === 'All' || project.category === category)
+    : projects.filter((project) => category === 'All' || project.filterLabel === category)
   return (
-    <section className="section section--surface" id="portfolio" aria-labelledby="portfolio-title">
+    <section className={`section section--surface ${featured ? '' : 'portfolio-listing'}`} id="portfolio" aria-label="Portfolio projects">
       <div className="shell">
-        <SectionHeading
+        {featured ? <SectionHeading
           id="portfolio-title"
           eyebrow="02"
           label="Selected overview"
           title={featured ? 'Featured work' : 'Portfolio'}
           description="Explore my academic projects, their development processes, technical challenges and my individual contributions."
-        />
+        /> : <p className="portfolio-introduction">Explore five academic projects, the skills behind them and my individual contributions. Case studies identify any supporting evidence still being prepared.</p>}
         {!featured && (
           <nav className="category-filters" aria-label="Project categories">
             {categories.map((label) => (
@@ -224,7 +214,7 @@ export function Skills() {
         eyebrow="03"
         label="Current focus"
         title="Technical Skills & Focus"
-        description="The structure is ready for verified skills and tools to be added alongside supporting project evidence."
+        description="Skills developed through academic projects and ongoing practice. Experience and proficiency vary across technologies."
       />
       <div className="focus-list">
         {focusAreas.map((area) => (

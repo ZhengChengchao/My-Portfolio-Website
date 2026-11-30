@@ -15,7 +15,9 @@
 .dev-workspace__tabs button { flex: 1; padding: 15px 8px; border: 0; border-right: 1px solid #ffffff09; border-top: 2px solid transparent; background: transparent; color: var(--muted); font-family: inherit; font-size: .72rem; cursor: pointer; }
 .dev-workspace__tabs button > span { color: var(--accent); font-size: .65rem; margin-right: 5px; }
 .dev-workspace__tabs button[aria-selected='true'] { border-top-color: var(--accent); color: var(--text); background: #111213; }
-.dev-workspace__code { min-height: 310px; padding: 24px 18px; background-image: linear-gradient(90deg, transparent 47px, #ffffff05 48px, transparent 49px); }
+.dev-workspace__code { min-height: 310px; max-height: 410px; overflow-y: auto; padding: 24px 18px; background-image: linear-gradient(90deg, transparent 47px, #ffffff05 48px, transparent 49px); }
+.workspace-project-picker { display: grid; gap: 10px; margin-bottom: 18px; }
+.workspace-project-picker select { width: 100%; min-width: 0; padding: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; }
 .dev-workspace__comment { color: #92978c; margin: 0 0 20px 30px; font-size: .66rem; line-height: 1.6; }
 .dev-workspace pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; line-height: 1.95; color: #e7ce9e; }
 .dev-workspace__line { display: flex; }

@@ -119,12 +119,12 @@ const createDraftProject = ({ id, number, category }) => ({
 const campusCycleProject = {
   id: 'campuscycle',
   number: '01',
-  category: 'Development',
+  category: 'Full-Stack Web Development',
   status: 'draft',
 
   title: readyField(
     'Project title',
-    'CampusCycle',
+    'CampusCycle — Second-hand Marketplace Web Application',
   ),
 
   summary: readyField(
@@ -294,7 +294,7 @@ const campusCycleProject = {
 
     demoVideo: readyField(
       'Demo video',
-      '/videos/campuscycle/campuscycle-demo.mp4',
+      'https://youtu.be/A2x_j6i34as',
       'link',
     ),
 
@@ -323,21 +323,101 @@ const campusCycleProject = {
 // EXPORT PROJECTS
 // ============================================================
 
-export const projects = [
-  campusCycleProject,
+// Keep unknown case-study evidence explicit, without implying the academic work is unfinished.
+function academicProject({ id, number, title, category, summary, technologies, contributions, repository, mobile = false }) {
+  const project = createDraftProject({ id, number, category })
+  project.status = 'Academic project'
+  project.caseStudyStatus = 'Documentation in preparation'
+  project.mobile = mobile
+  project.title = readyField('Project title', title)
+  project.summary = readyField('Project summary', summary)
+  project.thumbnail = pendingField('[SCREENSHOT NEEDED]', 'Add a verified project preview.', 'media')
+  project.detail.overview = readyField('Project overview', summary)
+  project.detail.roleAndContributions = contributions
+    ? readyField('My role and contributions', contributions, 'list')
+    : pendingField('[PERSONAL CONTRIBUTION NEEDS VERIFICATION]', 'Confirm which parts of this learning project you implemented.', 'list')
+  project.detail.technologies = readyField('Technologies used', technologies, 'tags')
+  project.detail.screenshotsAndOutcome = pendingField('[SCREENSHOT NEEDED]', 'Screenshots and verified outcome evidence are being prepared.', 'gallery', [{ src: null, alt: null, caption: '[SCREENSHOT NEEDED]' }])
+  project.detail.developmentProcess = pendingField('[PROJECT DETAILS NEEDED]', 'Add verified development stages and personal reflections.', 'process', [])
+  project.detail.challengesAndSolutions = pendingField('[PROJECT DETAILS NEEDED]', 'Add actual challenges and solutions.', 'pairs')
+  project.detail.demoVideo = pendingField('[VIDEO NEEDED]', 'Add a demonstration video.', 'link')
+  project.detail.repository = repository ? readyField('GitHub repository', repository, 'link') : pendingField('[LINK NEEDED]', 'GitHub repository URL needed.', 'link')
+  project.detail.liveDemo = pendingField('Live demo [LINK NEEDED]', 'Add a verified live demo if available.', 'link')
+  project.detail.aiAssistanceAndReferences = pendingField('[PROJECT DETAILS NEEDED]', 'Confirm AI assistance and references for this project.', 'list')
+  return project
+}
 
-  createDraftProject({
-    id: 'design-ux',
-    number: '02',
-    category: 'Design & UX',
-  }),
+const nourishLink = academicProject({
+  id: 'nourishlink', number: '02', title: 'NourishLink — AI-Powered Food Rescue Logistics Platform',
+  category: 'Web Development / AI & Automation',
+  summary: 'A food-rescue prototype connecting restaurant surplus, volunteer pickups and partner receipt tracking.',
+  technologies: ['React', 'TypeScript', 'Supabase', 'n8n', 'Telegram'],
+  repository: 'https://github.com/ZhengChengchao/C240_Team5_FA_NourishLink',
+  contributions: ['Served as team captain and technical integrator.', 'Integrated the React/TypeScript frontend with Supabase.', 'Connected n8n/Telegram automation workflows to support surplus data and volunteer operations. This was a team prototype, not an independently developed application.'],
+})
 
-  createDraftProject({
-    id: 'ai-data-automation',
-    number: '03',
-    category: 'AI, Data & Automation',
-  }),
+const moduleGo = academicProject({
+  id: 'modulego', number: '03', title: 'ModuleGo — Module Discovery & Comparison Platform',
+  category: 'DevOps / Web Development',
+  summary: 'A module discovery and comparison platform with review and rating functionality.',
+  technologies: ['Python', 'Flask', 'Supabase PostgreSQL', 'AWS EC2', 'Ansible', 'Prometheus', 'Grafana'],
+  repository: 'https://github.com/ZhengChengchao/ModuleGo',
+  contributions: ['Developed review and rating features using Flask and Supabase PostgreSQL.', 'Implemented CRUD operations, validation, rating summaries and review voting.', 'Created Ansible playbooks for AWS EC2 setup.', 'Configured basic Prometheus/PostgreSQL Exporter monitoring.', 'Validated Grafana locally; production Grafana deployment is not claimed.'],
+})
+
+const travelList = academicProject({
+  id: 'travel-list-app', number: '04', title: 'Travel List App', category: 'Cloud Application Development',
+  summary: 'A C304 React learning project for organising packing items, tracking packed status and viewing packing progress. Users can add, delete, search, filter, sort and clear list entries.',
+  technologies: ['React', 'JavaScript', 'HTML', 'CSS'],
+  repository: 'https://github.com/ZhengChengchao/Travel-List-App',
+})
+travelList.detail.objectives = readyField('Objectives', ['Practise React components, props, events and shared state through an interactive packing list.'], 'list')
+travelList.detail.liveDemo = readyField('Live demo', 'https://my-travel-list-lime.vercel.app/', 'link')
+travelList.detail.aiAssistanceAndReferences = readyField('References and AI disclosure', ['Repository README: C304 Lessons 11–12 practical activities, extended from https://github.com/andytaotest/travel-list-app-starter.', '[PROJECT DETAILS NEEDED] Confirm personal changes and AI assistance. List data is held in memory and resets on refresh; no backend or database is claimed.'], 'list')
+
+const pokemonCards = academicProject({
+  id: 'pokemon-cards', number: '05', title: 'Pokémon Cards', category: 'Mobile App Development', mobile: true,
+  summary: 'A C346 React Native and Expo learning app for browsing Pokémon cards in categories, adding and editing entries, deleting cards with confirmation and navigating between screens.',
+  technologies: ['React Native', 'Expo', 'JavaScript'],
+  repository: 'https://github.com/ZhengChengchao/PokemonCards',
+})
+pokemonCards.detail.demoVideo = readyField('Demo video', 'https://youtu.be/XXWWWiEc8HM', 'link')
+pokemonCards.detail.objectives = readyField('Objectives', ['Practise mobile layouts, forms, grouped lists and navigation through a card collection app.'], 'list')
+pokemonCards.detail.aiAssistanceAndReferences = readyField('References and AI disclosure', ['C346 Week 5–6 exercises; repository README and Add.js, Edit.js and Navigation.js.', 'Pokémon TCG imagery is used for educational demonstration. Pokémon TCG © Nintendo, Creatures Inc., GAME FREAK inc. This is an unofficial student project.', '[PROJECT DETAILS NEEDED] Confirm personal changes and AI assistance. Entries are stored in memory and reset after restart.'], 'list')
+
+// Screenshots copied from each repository's documented screenshots folder.
+function setScreenshots(project, files, captions) {
+  project.thumbnail = readyField('Project thumbnail', `/images/projects/${project.id}/${files[0]}`, 'media')
+  project.detail.screenshotsAndOutcome = readyField('Screenshots and final outcome', files.map((file, index) => ({
+    src: `/images/projects/${project.id}/${file}`, alt: captions[index], caption: captions[index],
+  })), 'gallery')
+}
+setScreenshots(travelList,
+  ['01-home.png', '02-packing-list.png', '03-search-filter.png', '04-completed.png', '05-mobile.png'],
+  ['Empty packing list', 'Packing-list entries', 'Search and filter controls', 'Completed packing list', 'Mobile layout'])
+setScreenshots(pokemonCards,
+  ['home1.png', 'home2.png', 'add-pokemon.png', 'edit-pokemon.png', 'add-category.png', 'delete-confirmation.png'],
+  ['Collection home screen', 'Grouped Pokémon cards', 'Add Pokémon screen', 'Edit Pokémon screen', 'Add category screen', 'Delete confirmation'])
+
+// Collaboration types supplied by the student; the resume does not label these explicitly.
+// CampusCycle and NourishLink also have team evidence in their repository READMEs.
+export const projectFilters = [
+  { id: 'campuscycle', label: 'Full-Stack', projectType: 'team' },
+  { id: 'nourishlink', label: 'AI & Automation', projectType: 'team' },
+  { id: 'modulego', label: 'DevOps', projectType: 'team' },
+  { id: 'travel-list-app', label: 'React', projectType: 'individual' },
+  { id: 'pokemon-cards', label: 'Mobile Apps', projectType: 'individual' },
 ]
+
+export const projectTypeLabels = { team: 'Team Project', individual: 'Individual Project' }
+
+export const projects = [
+  { ...campusCycleProject, status: 'Academic team project', caseStudyStatus: 'Case study available', detail: { ...campusCycleProject.detail, liveDemo: pendingField('Live demo [LINK NEEDED]', 'Add a verified live application URL if available.', 'link') } },
+  nourishLink, moduleGo, travelList, pokemonCards,
+].map((project) => {
+  const classification = projectFilters.find((item) => item.id === project.id)
+  return { ...project, projectType: classification.projectType, filterLabel: classification.label }
+})
 
 
 // Portfolio category navigation

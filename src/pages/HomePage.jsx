@@ -2,13 +2,8 @@ import { Link } from 'react-router-dom'
 import DeveloperWorkspace from '../components/DeveloperWorkspace.jsx'
 import { projects } from '../data/projects.js'
 import './HomePage.css'
+import { skillGroups } from '../data/skills.js'
 
-const skillGroups = [
-  { title: 'Front-End', symbol: '</>', skills: ['HTML', 'CSS', 'JavaScript', 'React'] },
-  { title: 'Back-End', symbol: '{ }', skills: ['Node.js', 'Express.js'] },
-  { title: 'Database', symbol: '[ ]', skills: ['MySQL'] },
-  { title: 'Tools', symbol: '⌘', skills: ['Git', 'GitHub', 'Figma', 'VS Code'] },
-]
 
 function SkillPanel({ group }) {
   return (
@@ -65,6 +60,7 @@ export default function HomePage() {
 
       <section className="home-section shell" aria-labelledby="snapshot-heading">
         <div className="home-section__heading"><div><p className="eyebrow"><span>03</span> My development toolkit</p><h2 id="snapshot-heading">Skills snapshot<span>.</span></h2></div><p>Connecting the interface, the logic and the data.</p></div>
+        <p>Skills developed through academic projects and ongoing practice; experience varies by technology.</p>
         <div className="home-skills">{skillGroups.map((group) => <SkillPanel key={group.title} group={group} />)}</div>
       </section>
 

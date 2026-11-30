@@ -1,7 +1,7 @@
 
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { isFieldReady } from '../data/projects.js'
+import { isFieldReady, projectTypeLabels } from '../data/projects.js'
 import Lightbox from './Lightbox.jsx'
 
 function PendingContent({ field, compact = false }) {
@@ -188,6 +188,55 @@ function OutcomeField({ field }) {
   )
 }
 
+// Only recognised YouTube hosts and video IDs become embedded players.
+function getYouTubeId(value) {
+  try {
+    const url = new URL(value)
+    let id = null
+    if (url.hostname === 'youtu.be') id = url.pathname.split('/')[1]
+    if (['youtube.com', 'www.youtube.com', 'm.youtube.com'].includes(url.hostname)) {
+      id = url.pathname === '/watch' ? url.searchParams.get('v')
+        : /^\/(embed|shorts)\//.test(url.pathname) ? url.pathname.split('/')[2] : null
+    }
+    return /^[a-zA-Z0-9_-]{11}$/.test(id ?? '') ? id : null
+  } catch {
+    return null
+  }
+}
+
+function DemoVideo({ field, projectTitle }) {
+  if (!isFieldReady(field)) return <ResourceCard field={field} />
+
+  const youtubeId = getYouTubeId(field.value)
+  const isMp4 = /\.mp4(?:[?#]|$)/i.test(field.value)
+
+  return (
+    <article className="resource-card">
+      <h3>Demo video</h3>
+      {youtubeId ? (
+        <iframe
+          className="project-demo-player"
+          src={`https://www.youtube-nocookie.com/embed/${youtubeId}`}
+          title={`${projectTitle} — demonstration video`}
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowFullScreen
+          referrerPolicy="strict-origin-when-cross-origin"
+        />
+      ) : isMp4 ? (
+        <video className="project-demo-player" controls playsInline preload="metadata"
+          aria-label={`${projectTitle} — demonstration video`}>
+          <source src={field.value} type="video/mp4" />
+          Your browser cannot play this video. Use the Watch Demo link below.
+        </video>
+      ) : null}
+      <a href={field.value} target="_blank" rel="noopener noreferrer">
+        Watch Demo <span aria-hidden="true">↗</span>
+      </a>
+    </article>
+  )
+}
+
 function ResourceCard({ field }) {
   const ready = isFieldReady(field)
 
@@ -228,7 +277,7 @@ function ProjectDetail({ project }) {
   const hasThumbnail = isFieldReady(project.thumbnail)
 
   return (
-    <article className="project-detail">
+    <article className={`project-detail ${project.mobile ? 'project-detail--mobile' : ''}`}>
       <div className="shell">
         <Link
           className="project-detail__back"
@@ -251,7 +300,7 @@ function ProjectDetail({ project }) {
             </div>
 
             <span className="project-detail__status">
-              Draft case study
+              {projectTypeLabels[project.projectType]} · {project.caseStudyStatus ?? 'Documentation in preparation'}
             </span>
           </div>
 
@@ -348,12 +397,14 @@ function ProjectDetail({ project }) {
           title="Project Links"
         >
           <div className="resource-grid">
-            <ResourceCard
+            <DemoVideo
               field={project.detail.demoVideo}
+              projectTitle={title}
             />
             <ResourceCard
               field={project.detail.repository}
             />
+            {project.detail.liveDemo && <ResourceCard field={project.detail.liveDemo} />}
           </div>
         </DetailSection>
 

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { isFieldReady } from '../data/projects.js'
+import { isFieldReady, projectTypeLabels } from '../data/projects.js'
 
 function ProjectCard({ project }) {
   const title = isFieldReady(project.title)
@@ -18,14 +18,17 @@ function ProjectCard({ project }) {
 
   return (
     <article className="project-card" id={project.id}>
-      <div className={`project-card__media ${hasThumbnail ? 'has-image' : ''}`}>
+      <div className={`project-card__media ${hasThumbnail ? 'has-image' : ''} ${project.mobile ? 'project-card__media--mobile' : ''}`}>
         {hasThumbnail ? (
+          <div className="project-card__preview">
+            {!project.mobile && <div className="project-card__browser" aria-hidden="true">● ● ● <span>Application preview</span></div>}
           <img
             className="project-card__thumbnail"
             src={project.thumbnail.value}
             alt={`${title} project preview`}
             loading="lazy"
           />
+          </div>
         ) : (
           <>
             <span>{project.thumbnail.label} pending</span>
@@ -36,10 +39,11 @@ function ProjectCard({ project }) {
       <div className="project-card__body">
         <div className="project-card__meta">
           <p className="project-card__category">{project.category}</p>
-          <span>Draft</span>
+          <span>{projectTypeLabels[project.projectType]}</span>
         </div>
         <h3>{title}</h3>
         <p>{summary}</p>
+        <p>{project.caseStudyStatus}</p>
         <div className="project-card__footer">
           <span>{technologies}</span>
           <Link to={`/portfolio/${project.id}`}>

@@ -1,4 +1,7 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { projects } from '../data/projects.js'
+import { skills } from '../data/skills.js'
 
 const files = [
   { name: 'about.js', language: 'JavaScript', content: `const developer = {
@@ -9,12 +12,7 @@ const files = [
   school: "Republic Polytechnic",
   focus: ["Web Development", "UI Implementation", "Problem-Solving"]
 };` },
-  { name: 'skills.json', language: 'JSON', content: `{
-  "frontend": ["HTML", "CSS", "JavaScript", "React"],
-  "backend": ["Node.js", "Express.js"],
-  "database": ["MySQL"],
-  "tools": ["Git", "GitHub", "Figma", "VS Code"]
-}` },
+  { name: 'skills.json', language: 'JSON', content: JSON.stringify(skills, null, 2) },
   { name: 'projects.jsx', language: 'JSX', content: `<Project
   name="CampusCycle"
   type="Student Marketplace"
@@ -25,7 +23,12 @@ const files = [
 
 export default function DeveloperWorkspace() {
   const [activeIndex, setActiveIndex] = useState(0)
+  const [projectId, setProjectId] = useState(projects[0].id)
   const file = files[activeIndex]
+  const selectedProject = projects.find((project) => project.id === projectId)
+  const content = activeIndex === 2
+    ? `<Project\n  name=${JSON.stringify(selectedProject.title.value)}\n  type=${JSON.stringify(selectedProject.category)}\n  stack={${JSON.stringify(selectedProject.detail.technologies.value)}}\n  status=${JSON.stringify(selectedProject.caseStudyStatus)}\n/>`
+    : file.content
 
   const handleTabKey = (event, index) => {
     let nextIndex = index
@@ -57,8 +60,9 @@ export default function DeveloperWorkspace() {
       </div>
       <div className="dev-workspace__code" role="tabpanel" id="workspace-panel"
         aria-labelledby={`workspace-tab-${activeIndex}`} tabIndex={0}>
-        <p className="dev-workspace__comment">// A little about the developer behind the work.</p>
-        <pre><code>{file.content.split('\n').map((line, index) => (
+        <p className="dev-workspace__comment">{activeIndex === 1 ? '// Academic experience; proficiency varies by technology.' : '// A little about the developer behind the work.'}</p>
+        {activeIndex === 2 && <div className="workspace-project-picker"><label htmlFor="workspace-project">Preview project</label><select id="workspace-project" value={projectId} onChange={(event) => setProjectId(event.target.value)}>{projects.map((project) => <option key={project.id} value={project.id}>{project.title.value}</option>)}</select><Link className="text-link" to={`/portfolio/${projectId}`}>Open case study →</Link></div>}
+        <pre><code>{content.split('\n').map((line, index) => (
           <span className="dev-workspace__line" key={`${file.name}-${index}`}>
             <span className="dev-workspace__number" aria-hidden="true">{index + 1}</span>
             <span>{line || ' '}</span>
