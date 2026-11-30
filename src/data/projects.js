@@ -134,7 +134,7 @@ const campusCycleProject = {
 
   thumbnail: readyField(
     'Project thumbnail',
-    '/images/projects/campuscycle/campuscycle-overview.webp',
+    '/images/projects/campuscycle/campuscycle-overview.png',
     'media',
   ),
 
@@ -250,40 +250,50 @@ const campusCycleProject = {
       'Screenshots and final outcome',
       [
         {
-          src: '/images/projects/campuscycle/campuscycle-reservation-requested.webp',
+          src: '/images/projects/campuscycle/campuscycle-product-list.png',
+          alt: 'CampusCycle product listings with search, category and sorting controls',
+          caption: 'Product listings — Students can browse items and use search, category and sorting controls.',
+        },
+        {
+          src: '/images/projects/campuscycle/campuscycle-product-detail.png',
+          alt: 'CampusCycle product detail page with item information and reservation controls',
+          caption: 'Product details — Item information, seller details and controls to add to the cart or request a reservation.',
+        },
+        {
+          src: '/images/projects/campuscycle/campuscycle-reservation-requested.png',
           alt: 'Buyer reservation request details',
           caption:
             'Reservation request — A buyer reserves an item and can view the request details.',
         },
         {
-          src: '/images/projects/campuscycle/campuscycle-meetup-proposal-form.webp',
+          src: '/images/projects/campuscycle/campuscycle-meetup-proposal-form.png',
           alt: 'Seller meetup proposal form',
           caption:
             'Arranging a meetup — The seller suggests a date, time and place on campus.',
         },
         {
-          src: '/images/projects/campuscycle/campuscycle-meetup-proposed.webp',
+          src: '/images/projects/campuscycle/campuscycle-meetup-proposed.png',
           alt: 'Reservation after seller meetup proposal',
           caption:
-            'Meetup proposed — The buyer can review the suggested arrangements.',
+            'Meetup proposed — The seller can view the meeting details sent to the buyer.',
         },
         {
-          src: '/images/projects/campuscycle/campuscycle-buyer-confirmation.webp',
+          src: '/images/projects/campuscycle/campuscycle-buyer-confirmation.png',
           alt: 'Buyer confirmation of meetup',
           caption:
-            'Buyer confirmation — The buyer accepts the proposed meetup.',
+            'Buyer confirmation — The buyer reviews the proposed meetup and can confirm or cancel it.',
         },
         {
-          src: '/images/projects/campuscycle/campuscycle-transaction-completed.webp',
+          src: '/images/projects/campuscycle/campuscycle-transaction-completed.png',
           alt: 'Completed CampusCycle transaction',
           caption:
             'Exchange completed — The seller confirms the handover is finished.',
         },
         {
-          src: '/images/projects/campuscycle/campuscycle-reservation-statuses.webp',
-          alt: 'CampusCycle reservation status list',
+          src: '/images/projects/campuscycle/campuscycle-reservation-statuses.png',
+          alt: 'CampusCycle completed purchase and sales history with rating links',
           caption:
-            'Reservation history — Users can track requests at different stages.',
+            'Purchase and sales history — Completed exchanges appear as records with links to rate purchases.',
         },
       ],
       'gallery',
@@ -570,7 +580,7 @@ export const projectFilters = [
 export const projectTypeLabels = { team: 'Team Project', individual: 'Individual Project' }
 
 export const projects = [
-  { ...campusCycleProject, status: 'Academic team project', caseStudyStatus: 'Case study available', detail: { ...campusCycleProject.detail, liveDemo: pendingField('Live demo [LINK NEEDED]', 'Add a verified live application URL if available.', 'link') } },
+  { ...campusCycleProject, status: 'Academic team project', caseStudyStatus: 'Case study available', detail: { ...campusCycleProject.detail, liveDemo: readyField('Live demo', 'https://c237-software-development-ca-2-nu.vercel.app/', 'link') } },
   nourishLink, moduleGo, travelList, pokemonCards,
 ].map((project) => {
   const classification = projectFilters.find((item) => item.id === project.id)
