@@ -408,7 +408,7 @@ function ProjectDetail({ project }) {
           </div>
         </DetailSection>
 
-        <DetailSection
+        {project.id !== 'campuscycle' && <DetailSection
           number="07"
           title="AI Assistance and References"
         >
@@ -417,7 +417,7 @@ function ProjectDetail({ project }) {
               field={project.detail.aiAssistanceAndReferences}
             />
           </div>
-        </DetailSection>
+        </DetailSection>}
       </div>
     </article>
   )
