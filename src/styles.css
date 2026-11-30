@@ -680,7 +680,8 @@ svg {
   letter-spacing: normal;
 }
 
-.project-card__media--mobile .project-card__thumbnail { width: auto; max-width: 100%; flex: 0 1 auto; }
+.project-card__media--mobile { height: 320px; padding: 12px; }
+.project-card__media--mobile .project-card__thumbnail { width: 100%; height: 100%; max-width: 100%; flex: 0 1 auto; object-fit: contain; }
 
 .portfolio-listing { padding-top: 16px; padding-bottom: 64px; }
 .portfolio-introduction { max-width: 760px; margin: 0 0 24px; color: var(--muted); line-height: 1.75; }
@@ -1241,13 +1242,46 @@ svg {
 }
 
 .project-detail--mobile .outcome-grid {
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 1020px;
+  margin-inline: auto;
+  align-items: start;
 }
 
 .project-detail--mobile .outcome-card img {
-  aspect-ratio: 9 / 19;
+  aspect-ratio: auto;
   object-fit: contain;
-  max-height: 480px;
+  max-height: none;
+  width: 100%;
+  height: auto;
+}
+
+.project-detail--mobile .project-detail__hero-media.has-image {
+  width: min(100%, 380px);
+  margin-inline: auto;
+  min-height: 0;
+  padding: 14px;
+}
+
+.project-detail--mobile .project-detail__hero-image {
+  height: min(65vh, 600px);
+  width: 100%;
+  max-height: none;
+  object-fit: contain;
+}
+
+@media (max-width: 860px) {
+  .project-detail--mobile .outcome-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 680px;
+  }
+}
+
+@media (max-width: 540px) {
+  .project-detail--mobile .outcome-grid {
+    grid-template-columns: 1fr;
+    max-width: 360px;
+  }
 }
 
 .outcome-grid {

@@ -443,15 +443,29 @@ nourishLink.detail.aiAssistanceAndReferences = readyField('AI assistance and ref
   'Sources: student-supplied NourishLink project write-up and resume contribution summary; repository README and n8n-workflows/README.md at https://github.com/ZhengChengchao/C240_Team5_FA_NourishLink.',
 ], 'list')
 nourishLink.detail.outcome = readyField('Final outcome', [
-  'The team produced a food-rescue prototype connecting surplus information, volunteer coordination and partner receipt tracking. Two original n8n workflow screenshots document the automation layer.',
-  '[INFORMATION NEEDED] Final presentation or evaluation evidence. Main application, surplus management, Supabase and Telegram conversation screenshots are still needed.',
+  'The team produced a food-rescue prototype connecting surplus information, volunteer coordination and partner receipt tracking. The supplied screenshots show the web-based app emulator, dashboard and operations model, surplus submission, map handoff and Telegram interactions. Two original n8n workflow screenshots document the automation layer.',
+  'The app emulator uses prototype sign-in for demonstration, rather than production authentication. Dashboard figures are demonstration data, not measured food-rescue impact.',
+  '[INFORMATION NEEDED] Final presentation or evaluation evidence.',
 ])
-setScreenshots(nourishLink, ['ingestion-webhook.png', 'telegram-dispatcher.png'], [
+setScreenshots(nourishLink, [
+  'nourishlink-app-emulator.png',
+  'nourishlink-database.png',
+  'nourishlink-surplus-food.png',
+  'nourishlink-map-dropoff.png',
+  'nourishlink-telegram-process.png',
+  'nourishlink-telegram-bot.png',
+  'ingestion-webhook.png',
+  'telegram-dispatcher.png',
+], [
+  'App emulator — a web-based prototype demonstrates restaurant, volunteer and partner roles with a demo sign-in screen.',
+  'Dashboard and operations model — the interface shows demonstration figures, Supabase connection status and the data model used by the prototype.',
+  'Surplus food — restaurants can submit surplus details while volunteers browse available batches and pickup options.',
+  'Map handoff and receipts — the prototype displays restaurant locations alongside claimed pickups and delivery records.',
+  'Automation process — the website explains how surplus submission, n8n, Telegram dispatch and receipt tracking connect.',
+  'Telegram bot — the supplied conversation shows available items and an access-denied response for an unregistered account.',
   'Restaurant surplus ingestion — the repository’s original n8n webhook-to-database workflow screenshot.',
   'Telegram dispatcher — the original workflow shows identity checking, an access-denied branch and volunteer operations.',
 ])
-// A workflow diagram is not a screenshot of the application's main interface.
-nourishLink.thumbnail = pendingField('[SCREENSHOT NEEDED]', 'Add a verified main application screenshot.', 'media')
 
 moduleGo.detail.overview = readyField('Project overview', [
   'ModuleGo is a team-developed platform for Republic Polytechnic students to discover and compare modules. It includes module search, comparison, bookmarks, reviews and ratings to help students research their choices.',
