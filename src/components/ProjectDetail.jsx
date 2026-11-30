@@ -162,6 +162,7 @@ function OutcomeField({ field }) {
                   src={item.src}
                   alt={item.alt ?? ''}
                   loading="lazy"
+                  style={item.background ? { background: item.background, objectFit: 'contain' } : undefined}
                 />
               </a>
             ) : (
@@ -390,6 +391,7 @@ function ProjectDetail({ project }) {
           <OutcomeField
             field={project.detail.screenshotsAndOutcome}
           />
+          {project.detail.outcome && <div className="detail-content"><h3>Final outcome</h3><TextField field={project.detail.outcome} /></div>}
         </DetailSection>
 
         <DetailSection
@@ -408,16 +410,6 @@ function ProjectDetail({ project }) {
           </div>
         </DetailSection>
 
-        {project.id !== 'campuscycle' && <DetailSection
-          number="07"
-          title="AI Assistance and References"
-        >
-          <div className="detail-content detail-content--wide">
-            <ListField
-              field={project.detail.aiAssistanceAndReferences}
-            />
-          </div>
-        </DetailSection>}
       </div>
     </article>
   )

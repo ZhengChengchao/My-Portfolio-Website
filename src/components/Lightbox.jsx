@@ -87,7 +87,7 @@ function Lightbox({ images, initialIndex = 0, onClose }) {
           <button type="button" onClick={onClose}>Close ×</button>
         </div>
         <figure className="lightbox__figure" onClick={closeFromBackdrop}>
-          <img src={image.src} alt={image.alt ?? ''} />
+          <img src={image.src} alt={image.alt ?? ''} style={image.background ? { background: image.background } : undefined} />
           <figcaption>{image.caption}</figcaption>
         </figure>
         {images.length > 1 && (

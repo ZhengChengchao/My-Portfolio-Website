@@ -361,7 +361,7 @@ const moduleGo = academicProject({
   category: 'DevOps / Web Development',
   summary: 'A module discovery and comparison platform with review and rating functionality.',
   technologies: ['Python', 'Flask', 'Supabase PostgreSQL', 'AWS EC2', 'Ansible', 'Prometheus', 'Grafana'],
-  repository: 'https://github.com/ZhengChengchao/ModuleGo',
+  repository: 'https://github.com/xavlkh/ModuleGo',
   contributions: ['Developed review and rating features using Flask and Supabase PostgreSQL.', 'Implemented CRUD operations, validation, rating summaries and review voting.', 'Created Ansible playbooks for AWS EC2 setup.', 'Configured basic Prometheus/PostgreSQL Exporter monitoring.', 'Validated Grafana locally; production Grafana deployment is not claimed.'],
 })
 
@@ -398,6 +398,164 @@ setScreenshots(travelList,
 setScreenshots(pokemonCards,
   ['home1.png', 'home2.png', 'add-pokemon.png', 'edit-pokemon.png', 'add-category.png', 'delete-confirmation.png'],
   ['Collection home screen', 'Grouped Pokémon cards', 'Add Pokémon screen', 'Edit Pokémon screen', 'Add category screen', 'Delete confirmation'])
+
+// Case-study text below comes from the four student-supplied project write-ups,
+// repository source and the ModuleGo FA presentation/journal. Reflections are
+// identified as learning points; unknown AI history remains explicitly missing.
+nourishLink.detail.overview = readyField('Project overview', [
+  'NourishLink is a team-developed food-rescue prototype connecting restaurant surplus food, volunteer pickups and partner organisations. It explores how a shared platform and automated workflows can make food redistribution easier to coordinate.',
+  'The prototype brings together surplus information, pickup coordination and partner receipt tracking. My role was Team Captain and Technical Integrator, rather than sole developer of the application.',
+])
+nourishLink.detail.objectives = readyField('Problem and objectives', [
+  'Food redistribution needs coordination between restaurants, volunteers and partner organisations. Provide a shared place for surplus and pickup information.',
+  'Connect the interface, Supabase data and automation so participants can follow a consistent workflow.',
+  'Explore volunteer dispatch through n8n and Telegram as part of a team prototype.',
+], 'list')
+nourishLink.detail.roleAndContributions = readyField('My role and contributions', [
+  'Served as Team Captain and coordinated development and prototype integration.',
+  'Integrated the React/TypeScript frontend with Supabase.',
+  'Connected n8n and Telegram workflows for restaurant surplus ingestion and volunteer operations.',
+  'Helped connect the team’s components and supported demonstration of the solution. Other features, including the public FAQ chatbot, were team contributions.',
+], 'list')
+nourishLink.detail.developmentProcess = readyField('Development process', [
+  { title: 'Map the Food-Rescue Process', description: 'The team identified how surplus information, volunteer pickups and partner receipt tracking should connect.' },
+  { title: 'Integrate the Interface and Data', description: 'I connected the React/TypeScript interface to Supabase so the prototype could work with shared surplus and volunteer information.' },
+  { title: 'Connect Automation', description: 'The ingestion webhook records surplus submissions. The Telegram workflow checks volunteer identity before enabling pickup operations.' },
+  { title: 'Bring the Prototype Together', description: 'I supported team coordination and integration for demonstration. The exact milestone dates and final evaluation evidence are still needed.' },
+], 'process')
+nourishLink.detail.challengesAndSolutions = readyField('Challenges and learning', [
+  { challenge: 'Connecting Different Components', solution: 'The interface, database and workflows needed to exchange the same information. I focused on integration across these parts. Learning reflection: a useful feature also needs to fit the wider user journey.' },
+  { challenge: 'Separating Volunteer Operations from Public Access', solution: 'Repository evidence shows a Telegram identity check before the workflow enables pickup operations, with an access-denied branch. This documents the workflow design, not an independent security audit.' },
+  { challenge: 'Documenting a Specific Integration Issue', solution: '[EVIDENCE NEEDED] Add one actual technical incident, the change made and its observed result. The supplied write-up does not establish a specific failure and resolution.' },
+], 'pairs')
+nourishLink.detail.aiAssistanceAndReferences = readyField('AI assistance and references', [
+  '[AI USAGE DETAILS NEEDED] Confirm the actual coding tools, prompts and reviewed suggestions used during development. The presence of an AI workflow does not establish coding-assistance history.',
+  'Sources: student-supplied NourishLink project write-up and resume contribution summary; repository README and n8n-workflows/README.md at https://github.com/ZhengChengchao/C240_Team5_FA_NourishLink.',
+], 'list')
+nourishLink.detail.outcome = readyField('Final outcome', [
+  'The team produced a food-rescue prototype connecting surplus information, volunteer coordination and partner receipt tracking. Two original n8n workflow screenshots document the automation layer.',
+  '[INFORMATION NEEDED] Final presentation or evaluation evidence. Main application, surplus management, Supabase and Telegram conversation screenshots are still needed.',
+])
+setScreenshots(nourishLink, ['ingestion-webhook.png', 'telegram-dispatcher.png'], [
+  'Restaurant surplus ingestion — the repository’s original n8n webhook-to-database workflow screenshot.',
+  'Telegram dispatcher — the original workflow shows identity checking, an access-denied branch and volunteer operations.',
+])
+// A workflow diagram is not a screenshot of the application's main interface.
+nourishLink.thumbnail = pendingField('[SCREENSHOT NEEDED]', 'Add a verified main application screenshot.', 'media')
+
+moduleGo.detail.overview = readyField('Project overview', [
+  'ModuleGo is a team-developed platform for Republic Polytechnic students to discover and compare modules. It includes module search, comparison, bookmarks, reviews and ratings to help students research their choices.',
+  'The project also let the team practise automated testing, deployment and monitoring. My work focused on reviews and ratings, Ansible deployment setup and monitoring configuration.',
+])
+moduleGo.detail.objectives = readyField('Problem and objectives', [
+  'Reduce the need to search across separate sources when researching modules.',
+  'Let students search, compare and bookmark modules, and share reviews and ratings.',
+  'Practise consistent cloud setup, automated checks and application monitoring as a team.',
+], 'list')
+moduleGo.detail.technologies = readyField('Technologies used', ['Python', 'Flask', 'JavaScript', 'Tailwind CSS', 'Supabase PostgreSQL', 'Docker', 'GitHub Actions', 'AWS EC2', 'Ansible', 'Prometheus', 'PostgreSQL Exporter', 'Grafana'], 'tags')
+moduleGo.detail.developmentProcess = readyField('Development process', [
+  { title: 'Build Reviews and Ratings', description: 'I developed review creation, reading, updates and deletion with Flask and Supabase PostgreSQL, including validation and rating summaries.' },
+  { title: 'Connect Review Feedback', description: 'I added review voting to help students identify useful feedback and worked within the team’s broader module-discovery platform.' },
+  { title: 'Automate Environment Setup', description: 'I created Ansible playbooks for the AWS EC2 environment. The team’s pipeline also used GitHub Actions, Docker and automated checks; these were shared team work.' },
+  { title: 'Configure Monitoring', description: 'I configured Prometheus and PostgreSQL Exporter and validated Grafana locally. The original FA slides document the architecture and CI/CD approach; they do not establish production Grafana deployment.' },
+], 'process')
+moduleGo.detail.challengesAndSolutions = readyField('Challenges and learning', [
+  { challenge: 'Keeping Review Data Useful', solution: 'Reviews needed clear validation and consistent summaries. I developed review management, rating summaries and voting. Learning reflection: database structure and permitted actions need to be considered together.' },
+  { challenge: 'Moving Beyond Local Development', solution: 'Server setup and monitoring introduced work beyond writing application features. I used Ansible for repeatable setup, configured metrics collection and validated Grafana locally.' },
+  { challenge: 'Planning for Hosting Costs', solution: 'The AWS deployment was shut down after cloud credits ran out to avoid ongoing charges. Learning reflection: hosting cost and infrastructure needs should be planned alongside application development. A possible Vercel migration remains a future idea.' },
+], 'pairs')
+moduleGo.detail.liveDemo = pendingField('Deployment status', 'Previously deployed on AWS EC2 — currently offline. Cloud credits were exhausted and continued hosting would incur charges. No working live-demo URL is provided.', 'link')
+moduleGo.detail.demoVideo = readyField('Demo video', 'https://youtu.be/Ku0i29uPgmw', 'link')
+nourishLink.detail.liveDemo = readyField('Live demo', 'https://c240-team5-fa-nourish-link.vercel.app/', 'link')
+moduleGo.detail.outcome = readyField('Final outcome', [
+  'The team developed module search, comparison, bookmarks, reviews and ratings and previously deployed the application on AWS EC2. The deployment is currently offline after cloud credits were exhausted.',
+  'The original final-assessment presentation provides the homepage screenshot and architecture, CI and CD diagrams below. The historical AWS address visible in the screenshot is not a current live-demo link. The pipeline diagrams describe team work, not features developed solely by me.',
+  'Grafana was validated locally. A lower-cost hosting approach, potentially Vercel with suitable architecture changes, is a future consideration only.',
+])
+moduleGo.detail.aiAssistanceAndReferences = readyField('AI assistance and references', [
+  '[AI USAGE DETAILS NEEDED] Confirm actual AI tools, prompts, contributions and review history. No historical prompts are inferred from the journal.',
+  'Sources: student-supplied ModuleGo write-up; C270 PDT Team 5.docx and C270 Team 5 FA Slides.pptx inside the local final-assessment submission archive. FA slides 4, 5, 6 and 10 provide the reproduced images; slide 12 records individual contribution areas.',
+  'Repository: https://github.com/xavlkh/ModuleGo. The team’s presentation supports deployment automation and monitoring contributions; Grafana deployment claims are limited by the supplied confirmation that validation was local.',
+], 'list')
+setScreenshots(moduleGo, ['homepage.png', 'architecture.png', 'ci-pipeline.png', 'cd-pipeline.png'], [
+  'Historical ModuleGo homepage — original image from FA slide 4. The previous AWS deployment is offline.',
+  'System architecture — original team diagram from FA slide 5; Grafana was validated locally.',
+  'CI pipeline — original team diagram from FA slide 6, showing automated testing and checks.',
+  'CD pipeline — original team diagram from FA slide 10, showing the deployment approach with Ansible and EC2.',
+])
+moduleGo.detail.screenshotsAndOutcome.value.forEach((item, index) => { if (index > 0) item.background = '#ffffff' })
+
+travelList.detail.overview = readyField('Project overview', [
+  'Travel List App is an individual C304 React learning project for organising what to pack for a trip. Users can add items, track packed status and organise their list through searching, filtering and sorting.',
+  'It was developed progressively during React lessons using a class starter. It is a frontend learning application; the packing list is held in memory and resets on refresh.',
+])
+travelList.detail.objectives = readyField('Problem and objectives', [
+  'A packing checklist helps users remember items and see what is still unpacked.',
+  'Support descriptions and quantities, packed/unpacked status and progress statistics.',
+  'Make entries easy to find and organise while practising React forms, components and shared state.',
+], 'list')
+travelList.detail.roleAndContributions = readyField('My role and contributions', [
+  'Developed the individual coursework application from the C304 Travel List starter using React and JavaScript.',
+  'Implemented adding items and quantities, packed/unpacked actions and deletion.',
+  'Added search, packed-status filters, sorting, packing statistics and controls to clear items or reset the search/filter/sort settings.',
+  'Organised the interface into reusable components and improved its layout. These contributions are supported by the supplied write-up and repository source.',
+], 'list')
+travelList.detail.developmentProcess = readyField('Development process', [
+  { title: 'Build the Form and List', description: 'Started with the item form and packing list during React lessons.' },
+  { title: 'Manage Individual Items', description: 'Added packed/unpacked actions and deletion, keeping the list in shared React state.' },
+  { title: 'Organise the Checklist', description: 'Added searching, filtering and sorting, alongside statistics calculated from the list.' },
+  { title: 'Refine Components', description: 'Separated the form, toolbar, items and statistics into reusable components and refined the interface.' },
+], 'process')
+travelList.detail.challengesAndSolutions = readyField('Challenges and learning', [
+  { challenge: 'Sharing Information Between Components', solution: 'The form, list and statistics needed the same item information. I kept the list in the parent component and passed data and callback functions through props. Learning reflection: choosing where state lives helps keep the interface consistent.' },
+  { challenge: 'Combining Search, Filters and Sorting', solution: 'The source filters the items by search text and packed status, then sorts a copy. This lets the visible list change without rearranging the stored input order.' },
+  { challenge: 'Understanding the Learning App’s Limits', solution: 'Items are stored in memory and reset on refresh. Statistics count list entries rather than total physical quantities. These are current limitations, not claims of persistence or production readiness.' },
+], 'pairs')
+travelList.detail.outcome = readyField('Final outcome', 'The learning application provides item management, search, filtering, sorting and progress tracking. The five existing screenshots show its empty, populated, filtered, completed and mobile states. It demonstrates React component composition, controlled forms and shared state without a backend.')
+travelList.detail.aiAssistanceAndReferences = readyField('AI assistance and references', [
+  '[AI USAGE DETAILS NEEDED] Add actual tools, prompts and reviewed changes after checking your development history.',
+  'Sources: supplied Travel List App write-up; repository README, src/components/App.js, PackingList.js and PackingToolbar.js at https://github.com/ZhengChengchao/Travel-List-App.',
+  'Academic starting point: C304 Lessons 11–12 practical activities and https://github.com/andytaotest/travel-list-app-starter. The project extends this learning material.',
+], 'list')
+
+pokemonCards.detail.overview = readyField('Project overview', [
+  'Pokémon Cards is an individual C346 learning application developed with React Native and Expo. It lets users browse a collection grouped into categories and manage entries through separate screens.',
+  'I used the project to practise mobile interfaces, reusable card components, navigation and forms. It is an unofficial educational project and is not affiliated with The Pokémon Company.',
+])
+pokemonCards.detail.objectives = readyField('Problem and objectives', [
+  'Make a small card collection easier to browse through clear categories and reusable cards.',
+  'Provide dedicated screens to add, edit and delete entries with relevant confirmations.',
+  'Practise React Native layouts, forms and navigation in the Android emulator.',
+], 'list')
+pokemonCards.detail.roleAndContributions = readyField('My role and contributions', [
+  'Developed the individual React Native/Expo coursework application and reusable Pokémon cards.',
+  'Displayed entries by category and connected Home, Add, Edit and Add Category screens.',
+  'Implemented entry forms, editing, moving entries between categories and deletion with confirmation interactions.',
+  'Refined the mobile layout and tested in an Android emulator during development, as described in the supplied write-up. This is historical development evidence, not a new test performed for this portfolio update.',
+], 'list')
+pokemonCards.detail.developmentProcess = readyField('Development process', [
+  { title: 'Plan the Screens', description: 'Prepared low-fidelity layouts for the collection and entry-management screens.' },
+  { title: 'Build the Collection View', description: 'Created grouped lists and reusable Pokémon card components.' },
+  { title: 'Connect Forms and Navigation', description: 'Added separate screens for adding and editing entries, with validation and confirmation interactions.' },
+  { title: 'Review in the Emulator', description: 'Used the Android emulator during development to check the interface and refine interactions.' },
+], 'process')
+pokemonCards.detail.challengesAndSolutions = readyField('Challenges and learning', [
+  { challenge: 'Working Across Screens', solution: 'The Edit screen receives the selected entry through route parameters. It updates the original category or moves the entry to another category before returning. Learning reflection: navigation and data changes need to be considered together.' },
+  { challenge: 'Confirming Changes Clearly', solution: 'The forms validate names and card numbers and use confirmation alerts for actions such as saving or deleting. This gave me practice with mobile inputs and user feedback.' },
+  { challenge: 'Recognising Mobile App Limitations', solution: 'Entries and categories are stored in memory and reset after restart. Online card previews depend on a specific image URL pattern, so image availability and name matching are not guaranteed.' },
+], 'pairs')
+pokemonCards.detail.liveDemo = pendingField('Mobile application', 'Not available as a browser live demo — mobile application source code, portrait screenshots and the existing demo video are provided.', 'link')
+pokemonCards.detail.outcome = readyField('Final outcome', 'The mobile learning application supports browsing categories, adding, editing and deleting entries, and navigating between screens. Six original portrait screenshots document the collection, forms, category management and delete confirmation. It demonstrates mobile components, forms and navigation; no persistent storage is claimed.')
+pokemonCards.detail.aiAssistanceAndReferences = readyField('AI assistance and references', [
+  '[AI USAGE DETAILS NEEDED] Confirm actual AI tools, prompts and reviewed changes from the development history.',
+  'Sources: supplied Pokémon Cards write-up; C346 Week 5–6 exercises; repository README, Navigation.js, Add.js, Edit.js and reusable card components at https://github.com/ZhengChengchao/PokemonCards.',
+  'Pokémon TCG imagery is used for educational demonstration. Pokémon TCG © Nintendo, Creatures Inc., GAME FREAK inc. Official gallery: https://tcg.pokemon.com/en-us/galleries/151/.',
+], 'list')
+
+// Documentation status describes the portfolio evidence, not academic completion.
+for (const project of [nourishLink, moduleGo, travelList, pokemonCards]) {
+  project.caseStudyStatus = 'Case study documented · AI disclosure pending'
+}
 
 // Collaboration types supplied by the student; the resume does not label these explicitly.
 // CampusCycle and NourishLink also have team evidence in their repository READMEs.
