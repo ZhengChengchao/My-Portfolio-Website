@@ -4,6 +4,21 @@ import { Link } from 'react-router-dom'
 import { isFieldReady, projectTypeLabels } from '../data/projects.js'
 import Lightbox from './Lightbox.jsx'
 
+// Readiness is editorial: do not probe external websites from the browser.
+function isResourceReady(field) {
+  if (!field || !isFieldReady(field) || typeof field.value !== 'string') return false
+  if (field.available === false || ['offline', 'unavailable'].includes(field.availability)) return false
+  const value = field.value.trim()
+  if (!value || /\[|\]|placeholder|link needed/i.test(value)) return false
+  if (/^\/(?!\/).+\.mp4(?:[?#]|$)/i.test(value)) return true
+  try {
+    const url = new URL(value)
+    return ['https:', 'http:'].includes(url.protocol) && !['example.com', 'www.example.com'].includes(url.hostname)
+  } catch {
+    return false
+  }
+}
+
 function PendingContent({ field, compact = false }) {
   return (
     <div
@@ -17,11 +32,10 @@ function PendingContent({ field, compact = false }) {
   )
 }
 
-function DetailSection({ number, title, className = '', children }) {
+function DetailSection({ title, className = '', children }) {
   return (
     <section className={`detail-section ${className}`}>
       <div className="detail-section__heading">
-        <span>{number}</span>
         <h2>{title}</h2>
         <i aria-hidden="true" />
       </div>
@@ -81,7 +95,7 @@ function ProcessField({ field }) {
         <PendingContent field={field} compact />
       )}
 
-      <ol className="process-grid">
+      <ol className="process-grid" data-count={steps.length}>
         {steps.map((step, index) => (
           <li
             className="process-card"
@@ -103,7 +117,7 @@ function ChallengesField({ field }) {
   }
 
   return (
-    <div className="challenge-list">
+    <div className="challenge-list" data-count={field.value.length}>
       {field.value.map((item, index) => (
         <article key={`${item.challenge}-${index}`}>
           <p>
@@ -206,7 +220,7 @@ function getYouTubeId(value) {
 }
 
 function DemoVideo({ field, projectTitle }) {
-  if (!isFieldReady(field)) return <ResourceCard field={field} label="Demo Video" />
+  if (!isResourceReady(field)) return null
 
   const youtubeId = getYouTubeId(field.value)
   const isMp4 = /\.mp4(?:[?#]|$)/i.test(field.value)
@@ -239,16 +253,14 @@ function DemoVideo({ field, projectTitle }) {
 }
 
 function ResourceCard({ field, label = field.label }) {
-  const ready = isFieldReady(field)
+  if (!isResourceReady(field)) return null
 
   return (
     <article className="resource-card">
       <p>External resource</p>
       <h3>{label}</h3>
-      {!ready && <p>{field.guidance}</p>}
 
-      {ready ? (
-        <a
+      <a
           href={field.value}
           target="_blank"
           rel="noreferrer"
@@ -256,11 +268,7 @@ function ResourceCard({ field, label = field.label }) {
           {label}
           <span aria-hidden="true">↗</span>
         </a>
-      ) : (
-        <span className="resource-card__status">
-          Link pending
-        </span>
-      )}
+
     </article>
   )
 }
@@ -272,6 +280,11 @@ function ProjectDetail({ project }) {
 
   // Check whether a real thumbnail is available.
   const hasThumbnail = isFieldReady(project.thumbnail)
+  const hasVideo = isResourceReady(project.detail.demoVideo)
+  const resourceLinks = [
+    { field: project.detail.repository, label: 'GitHub Repository' },
+    { field: project.detail.liveDemo, label: 'Live Demo' },
+  ].filter(({ field }) => isResourceReady(field))
 
   return (
     <article className={`project-detail ${project.mobile ? 'project-detail--mobile' : ''}`}>
@@ -288,8 +301,6 @@ function ProjectDetail({ project }) {
           <div className="project-detail__title-row">
             <div>
               <p className="eyebrow">
-                <span>{project.number}</span>
-                {' '}
                 {project.category}
               </p>
 
@@ -316,16 +327,12 @@ function ProjectDetail({ project }) {
             ) : (
               <>
                 <span>{project.thumbnail.label} pending</span>
-                <strong aria-hidden="true">
-                  {project.number}
-                </strong>
               </>
             )}
           </div>
         </header>
 
         <DetailSection
-          number="01"
           title="Project Overview"
         >
           <div className="detail-grid detail-grid--two">
@@ -342,7 +349,6 @@ function ProjectDetail({ project }) {
         </DetailSection>
 
         <DetailSection
-          number="02"
           title="Role and Technology"
         >
           <div className="detail-grid detail-grid--two">
@@ -363,7 +369,6 @@ function ProjectDetail({ project }) {
         </DetailSection>
 
         <DetailSection
-          number="03"
           title="Development Process"
         >
           <ProcessField
@@ -372,7 +377,6 @@ function ProjectDetail({ project }) {
         </DetailSection>
 
         <DetailSection
-          number="04"
           title="Challenges and Solutions"
         >
           <ChallengesField
@@ -381,7 +385,6 @@ function ProjectDetail({ project }) {
         </DetailSection>
 
         <DetailSection
-          number="05"
           title="Screenshots and Final Outcome"
         >
           <OutcomeField
@@ -390,22 +393,14 @@ function ProjectDetail({ project }) {
           {project.detail.outcome && <div className="detail-content"><h3>Final outcome</h3><TextField field={project.detail.outcome} /></div>}
         </DetailSection>
 
-        <DetailSection
-          number="06"
+        {(hasVideo || resourceLinks.length > 0) && <DetailSection
           title="Project Links"
         >
-          <div className="resource-grid">
-            <DemoVideo
-              field={project.detail.demoVideo}
-              projectTitle={title}
-            />
-            <ResourceCard
-              field={project.detail.repository}
-              label="GitHub Repository"
-            />
-            {project.detail.liveDemo && <ResourceCard field={project.detail.liveDemo} label="Live Demo" />}
-          </div>
-        </DetailSection>
+          {hasVideo && <DemoVideo field={project.detail.demoVideo} projectTitle={title} />}
+          {resourceLinks.length > 0 && <div className="resource-grid" data-count={resourceLinks.length}>
+            {resourceLinks.map(({ field, label }) => <ResourceCard key={label} field={field} label={label} />)}
+          </div>}
+        </DetailSection>}
 
       </div>
     </article>

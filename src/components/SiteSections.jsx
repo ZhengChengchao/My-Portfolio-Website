@@ -132,7 +132,7 @@ export function Hero() {
   return (
     <section className="hero shell" id="home" aria-labelledby="hero-title">
       <div className="hero__copy">
-        <p className="eyebrow"><span>01</span> Hello, I&apos;m</p>
+        <p className="eyebrow">Hello, I&apos;m</p>
         <h1 id="hero-title">
           Zheng Chengchao
           <span>Aspiring full-stack developer</span>
@@ -184,10 +184,10 @@ export function Hero() {
   )
 }
 
-function SectionHeading({ id, eyebrow, label, title, description }) {
+function SectionHeading({ id, label, title, description }) {
   return (
     <div className="section-heading">
-      <p className="eyebrow"><span>{eyebrow}</span> {label}</p>
+      <p className="eyebrow">{label}</p>
       <div className="section-heading__row">
         <h2 id={id}>{title}</h2>
         <p>{description}</p>
@@ -207,7 +207,6 @@ export function Portfolio({ featured = false }) {
       <div className="shell">
         {featured ? <SectionHeading
           id="portfolio-title"
-          eyebrow="02"
           label="Selected overview"
           title={featured ? 'Featured work' : 'Portfolio'}
           description="Explore my academic projects, their development processes, technical challenges and my individual contributions."
@@ -239,7 +238,6 @@ export function Skills() {
     <section className="section skills shell" id="skills" aria-labelledby="skills-title">
       <SectionHeading
         id="skills-title"
-        eyebrow="03"
         label="Current focus"
         title="Technical Skills & Focus"
         description="Skills developed through academic projects and ongoing practice. Experience and proficiency vary across technologies."
@@ -247,7 +245,6 @@ export function Skills() {
       <div className="focus-list">
         {focusAreas.map((area) => (
           <article className="focus-card" key={area.number}>
-            <p className="focus-card__number">{area.number}</p>
             <div>
               <h3>{area.title}</h3>
               <ul className="skill-evidence">{area.skills.map((skill) => <SkillEvidence key={skill} skill={skill} />)}</ul>
@@ -265,7 +262,7 @@ export function About() {
     <section className="section about" id="about" aria-labelledby="about-title">
       <div className="shell about__grid">
         <div className="about__aside">
-          <p className="eyebrow"><span>04</span> About me</p>
+          <p className="eyebrow">About me</p>
           <p>Student · Developer in progress</p>
         </div>
         <div className="about__content">
@@ -302,7 +299,7 @@ export function ContactContent() {
     <section className="site-footer" id="contact" aria-label="Contact information">
       <div className="shell site-footer__top">
         <div>
-          <p className="eyebrow"><span>05</span> Contact</p>
+          <p className="eyebrow">Contact</p>
           <h2>Let&apos;s start with a hello.</h2>
         </div>
         <p className="site-footer__intro">

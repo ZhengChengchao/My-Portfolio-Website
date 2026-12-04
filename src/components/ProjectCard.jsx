@@ -32,7 +32,6 @@ function ProjectCard({ project }) {
         ) : (
           <>
             <span>{project.thumbnail.label} pending</span>
-            <strong aria-hidden="true">{project.number}</strong>
           </>
         )}
       </div>

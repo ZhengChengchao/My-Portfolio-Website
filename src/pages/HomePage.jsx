@@ -45,7 +45,7 @@ export default function HomePage() {
     <div className="developer-home">
       <section className="home-hero shell" aria-labelledby="home-heading">
         <div className="home-hero__copy">
-          <p className="eyebrow"><span>01</span> Hello, I&apos;m</p>
+          <p className="eyebrow">Hello, I&apos;m</p>
           <h1 id="home-heading">Zheng<br />Chengchao<span className="home-hero__period">.</span></h1>
           <p className="home-hero__role">Aspiring Full-Stack Developer</p>
           <p className="home-hero__intro">Currently studying for a Diploma in Information Technology at Republic Polytechnic, majoring in Full Stack Development. I build practical digital solutions with a focus on usability, logic and continuous improvement.</p>
@@ -60,7 +60,7 @@ export default function HomePage() {
 
       <section className="home-section shell" id="featured-work" aria-labelledby="featured-heading">
         <div className="home-section__heading">
-          <div><p className="eyebrow"><span>02</span> From learning to building</p><h2 id="featured-heading">Featured work<span>.</span></h2></div>
+          <div><p className="eyebrow">From learning to building</p><h2 id="featured-heading">Featured work<span>.</span></h2></div>
           <Link className="text-link" to="/portfolio">All projects <span aria-hidden="true">↗</span></Link>
         </div>
         {project && (
@@ -82,19 +82,19 @@ export default function HomePage() {
       </section>
 
       <section className="home-section shell" aria-labelledby="snapshot-heading">
-        <div className="home-section__heading"><div><p className="eyebrow"><span>03</span> My development toolkit</p><h2 id="snapshot-heading">Skills snapshot<span>.</span></h2></div><p>Connecting the interface, the logic and the data.</p></div>
+        <div className="home-section__heading"><div><p className="eyebrow">My development toolkit</p><h2 id="snapshot-heading">Skills snapshot<span>.</span></h2></div><p>Connecting the interface, the logic and the data.</p></div>
         <p>Skills developed through academic projects and ongoing practice; experience varies by technology.</p>
         <div className="home-skills">{skillGroups.map((group) => <SkillPanel key={group.title} group={group} />)}</div>
       </section>
 
       <section className="home-section shell home-about" aria-labelledby="quick-about-heading">
-        <div><p className="eyebrow"><span>04</span> The person behind the code</p><h2 id="quick-about-heading">Curious by nature.<br /><span>Developer in progress.</span></h2></div>
+        <div><p className="eyebrow">The person behind the code</p><h2 id="quick-about-heading">Curious by nature.<br /><span>Developer in progress.</span></h2></div>
         <div><p>I enjoy combining technical problem-solving with creativity to build practical digital solutions. My focus is on making interfaces usable, thinking through the logic and improving as I learn.</p><p>I am working towards becoming a full-stack developer, with a focus on continuous learning and contributing to a team.</p><Link className="text-link" to="/about">Get to know me <span aria-hidden="true">→</span></Link></div>
       </section>
 
       <section className="home-section shell" aria-labelledby="home-contact-heading">
         <div className="home-contact">
-          <p className="eyebrow"><span>05</span> Let&apos;s connect</p>
+          <p className="eyebrow">Let&apos;s connect</p>
           <h2 id="home-contact-heading">Let&apos;s talk development.</h2>
           <p>I would be happy to talk about development, collaboration and the work in this portfolio.</p>
           <div className="home-actions">
