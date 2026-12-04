@@ -33,17 +33,31 @@ export default function AboutPage() {
         <div className="about-records">
           <article className="about-record">
             <h3>Academic Achievements</h3>
-            <h4>Director&apos;s Roll of Honour — 3 Consecutive Semesters</h4>
-            <p>AY2025 Semesters 1 & 2; AY2026 Semester 1</p>
-            <p>2025–2026</p>
+            <ul className="about-credentials">
+              {achievements.map((achievement) => (
+                <li key={achievement.title}>
+                  <h4>{achievement.title}</h4>
+                  <p>{achievement.issuer}</p>
+                  <a className="credential-row__link" href={achievement.url} target="_blank" rel="noopener noreferrer" aria-label={`View Certificate: ${achievement.title} (opens in a new tab)`}>
+                    View Certificate <span aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </article>
           <article className="about-record">
             <h3>Certifications & Training</h3>
             <ul className="about-credentials">
               {credentials.map((credential) => (
-                <li key={credential.title}>
-                  <h4>{credential.title}</h4>
-                  <p>{credential.issuer} · {credential.date}</p>
+                <li className="credential-row" key={credential.title}>
+                  <svg className="credential-row__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                    <circle cx="12" cy="8" r="5" /><path d="m8 12-2 9 6-3 6 3-2-9" />
+                  </svg>
+                  <div className="credential-row__content">
+                    <h4>{credential.title}</h4>
+                    <p>{credential.issuer} · {credential.date}</p>
+                    {credential.url && <a className="credential-row__link" href={credential.url} target="_blank" rel="noopener noreferrer" aria-label={`View Credential: ${credential.title} (opens in a new tab)`}>View Credential <span aria-hidden="true">↗</span></a>}
+                  </div>
                 </li>
               ))}
             </ul>
@@ -84,11 +98,20 @@ const activities = [
 ]
 
 // Names, issuers and dates from the supplied Zheng_Chengchao_Resume.md.
-// Certificate scans and download links have not been supplied.
+// Cisco badge titles and recipient checked on the supplied Credly pages.
+// Other entries retain their resume-supplied details without invented links.
 const credentials = [
-  { title: 'Certification in AI Ethics & Governance (Associate)', issuer: 'Singapore Computer Society', date: 'October 2026' },
-  { title: 'DevNet Associate', issuer: 'Cisco Networking Academy', date: 'July 2026' },
-  { title: 'Networking Basics', issuer: 'Cisco Networking Academy', date: 'August 2025' },
-  { title: 'Computer Hardware Basics', issuer: 'Cisco Networking Academy', date: 'April 2025' },
+  // User-supplied Accredify mapping; independent inspection remains pending.
+  { title: 'Certification in AI Ethics & Governance (Associate)', issuer: 'Singapore Computer Society', date: 'October 2026', url: 'https://dashboard.accredify.io/public/assertions/b28a543d-889f-4e69-b532-ecc1a2a95944' },
+  { title: 'DevNet Associate', issuer: 'Cisco Networking Academy', date: 'July 2026', url: 'https://www.credly.com/badges/689b1594-b546-4111-a7b8-235eb44e6fb1' },
+  { title: 'Networking Basics', issuer: 'Cisco Networking Academy', date: 'August 2025', url: 'https://www.credly.com/badges/b8aa23b5-fdf8-43b4-a1af-4acf7334f0ae' },
+  { title: 'Computer Hardware Basics', issuer: 'Cisco Networking Academy', date: 'April 2025', url: 'https://www.credly.com/badges/438dad5b-6068-4a8c-98a1-26da7bb21447' },
   { title: 'Peer Supporter Training (Level 1) & Peer Support Leaders Training (Level 2)', issuer: 'Republic Polytechnic', date: '2025–2026' },
+]
+
+// User-verified semester-to-certificate mappings; independent inspection pending.
+const achievements = [
+  { title: "Director's Roll of Honour — AY2025 Semester 1", issuer: 'Republic Polytechnic', url: 'https://drive.google.com/file/d/1s6VAQ6Ae3V0cEUhpXKqZFjk0pAsxLmKE/view?usp=sharing' },
+  { title: "Director's Roll of Honour — AY2025 Semester 2", issuer: 'Republic Polytechnic', url: 'https://drive.google.com/file/d/1xXeb7U6S65HVD510ee9XPaacf5HDmthj/view?usp=sharing' },
+  { title: "Director's Roll of Honour — AY2026 Semester 1", issuer: 'Republic Polytechnic', url: 'https://drive.google.com/file/d/1KcvxPME0m-2ziLS8OKBydt1DfjWhidir/view?usp=sharing' },
 ]

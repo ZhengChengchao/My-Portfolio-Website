@@ -24,6 +24,12 @@
 .about-credentials { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
 .about-credentials li + li { border-top: 1px solid var(--border); padding-top: 16px; }
 .about-credentials p { margin: 0; font-size: .8rem; }
+.credential-row { display: flex; align-items: flex-start; gap: 12px; }
+.credential-row__icon { width: 22px; height: 22px; flex-shrink: 0; color: var(--accent); }
+.credential-row__content { min-width: 0; }
+.credential-row__link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--accent); font-size: .8rem; text-decoration: underline; text-underline-offset: 4px; }
+.credential-row__link:hover { color: var(--text); }
+.credential-row__link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 @media (max-width: 860px) {
   .about__profile { max-width: 180px; }
   .about-page .journey-timeline { grid-template-columns: 1fr; border-top: 0; border-left: 1px solid var(--border); padding: 0 0 0 24px; gap: 20px; }
