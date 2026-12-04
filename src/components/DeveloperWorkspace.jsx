@@ -7,27 +7,21 @@ const files = [
   { name: 'about.js', language: 'JavaScript', content: `const developer = {
   name: "Zheng Chengchao",
   role: "Aspiring Full-Stack Developer",
-  education: "Diploma in Information Technology",
+  education: "Currently studying for a Diploma in Information Technology",
   major: "Full Stack Development",
   school: "Republic Polytechnic",
   focus: ["Web Development", "UI Implementation", "Problem-Solving"]
 };` },
   { name: 'skills.json', language: 'JSON', content: JSON.stringify(skills, null, 2) },
-  { name: 'projects.jsx', language: 'JSX', content: `<Project
-  name="CampusCycle"
-  type="Student Marketplace"
-  stack={["Node.js", "Express.js", "MySQL", "EJS"]}
-  status="Case study available"
-/>` },
+  { name: 'projects.jsx', language: 'JSX' },
 ]
 
 export default function DeveloperWorkspace() {
   const [activeIndex, setActiveIndex] = useState(0)
   const [projectId, setProjectId] = useState(projects[0].id)
   const file = files[activeIndex]
-  const selectedProject = projects.find((project) => project.id === projectId)
   const content = activeIndex === 2
-    ? `<Project\n  name=${JSON.stringify(selectedProject.title.value)}\n  type=${JSON.stringify(selectedProject.category)}\n  stack={${JSON.stringify(selectedProject.detail.technologies.value)}}\n  status=${JSON.stringify(selectedProject.caseStudyStatus)}\n/>`
+    ? `import ProjectCard from './components/ProjectCard.jsx';\nimport { projects } from './data/projects.js';\n\nconst project = projects.find(\n  (item) => item.id === ${JSON.stringify(projectId)}\n);\n\nexport default function ProjectPreview() {\n  return project ? <ProjectCard project={project} /> : null;\n}`
     : file.content
 
   const handleTabKey = (event, index) => {
@@ -61,7 +55,7 @@ export default function DeveloperWorkspace() {
       <div className="dev-workspace__code" role="tabpanel" id="workspace-panel"
         aria-labelledby={`workspace-tab-${activeIndex}`} tabIndex={0}>
         <p className="dev-workspace__comment">{activeIndex === 1 ? '// Academic experience; proficiency varies by technology.' : '// A little about the developer behind the work.'}</p>
-        {activeIndex === 2 && <div className="workspace-project-picker"><label htmlFor="workspace-project">Preview project</label><select id="workspace-project" value={projectId} onChange={(event) => setProjectId(event.target.value)}>{projects.map((project) => <option key={project.id} value={project.id}>{project.title.value}</option>)}</select><Link className="text-link" to={`/portfolio/${projectId}`}>Open case study →</Link></div>}
+        {activeIndex === 2 && <div className="workspace-project-picker"><label htmlFor="workspace-project">Preview project</label><select id="workspace-project" value={projectId} onChange={(event) => setProjectId(event.target.value)}>{projects.map((project) => <option key={project.id} value={project.id}>{project.title.value}</option>)}</select><Link className="text-link" to={`/portfolio/${projectId}`}>Open project →</Link></div>}
         <pre><code>{content.split('\n').map((line, index) => (
           <span className="dev-workspace__line" key={`${file.name}-${index}`}>
             <span className="dev-workspace__number" aria-hidden="true">{index + 1}</span>
@@ -70,8 +64,7 @@ export default function DeveloperWorkspace() {
         ))}</code></pre>
       </div>
       <div className="dev-workspace__terminal" aria-label="Current focus">
-        <p><span>&gt;</span> currently_building: <strong>portfolio case studies</strong></p>
-        <p><span>&gt;</span> status: <strong>open to internship opportunities</strong></p>
+        <p>Focus: <strong>Web development · UI implementation · Problem-solving</strong></p>
       </div>
       <div className="dev-workspace__status"><span>UTF-8 · {file.language}</span><span>Learning. Building. Improving.</span></div>
     </div>

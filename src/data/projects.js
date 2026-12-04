@@ -22,7 +22,7 @@ const createDraftProject = ({ id, number, category }) => ({
 
   title: pendingField(
     'Project title',
-    'Add the verified project title before publishing this case study.',
+    'Add the verified project title before publishing this project.',
   ),
 
   summary: pendingField(
@@ -578,7 +578,7 @@ pokemonCards.detail.aiAssistanceAndReferences = readyField('AI assistance and re
 
 // Documentation status describes the portfolio evidence, not academic completion.
 for (const project of [nourishLink, moduleGo, travelList, pokemonCards]) {
-  project.caseStudyStatus = 'Case study documented · AI disclosure pending'
+  project.caseStudyStatus = 'Project documented · AI disclosure pending'
 }
 
 // Collaboration types supplied by the student; the resume does not label these explicitly.
@@ -594,7 +594,7 @@ export const projectFilters = [
 export const projectTypeLabels = { team: 'Team Project', individual: 'Individual Project' }
 
 export const projects = [
-  { ...campusCycleProject, status: 'Academic team project', caseStudyStatus: 'Case study available', detail: { ...campusCycleProject.detail, liveDemo: readyField('Live demo', 'https://c237-software-development-ca-2-nu.vercel.app/', 'link') } },
+  { ...campusCycleProject, status: 'Academic team project', caseStudyStatus: 'Project documented', detail: { ...campusCycleProject.detail, liveDemo: readyField('Live demo', 'https://c237-software-development-ca-2-nu.vercel.app/', 'link') } },
   nourishLink, moduleGo, travelList, pokemonCards,
 ].map((project) => {
   const classification = projectFilters.find((item) => item.id === project.id)

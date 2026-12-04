@@ -206,14 +206,14 @@ function getYouTubeId(value) {
 }
 
 function DemoVideo({ field, projectTitle }) {
-  if (!isFieldReady(field)) return <ResourceCard field={field} />
+  if (!isFieldReady(field)) return <ResourceCard field={field} label="Demo Video" />
 
   const youtubeId = getYouTubeId(field.value)
   const isMp4 = /\.mp4(?:[?#]|$)/i.test(field.value)
 
   return (
     <article className="resource-card">
-      <h3>Demo video</h3>
+      <h3>Demo Video</h3>
       {youtubeId ? (
         <iframe
           className="project-demo-player"
@@ -228,28 +228,24 @@ function DemoVideo({ field, projectTitle }) {
         <video className="project-demo-player" controls playsInline preload="metadata"
           aria-label={`${projectTitle} — demonstration video`}>
           <source src={field.value} type="video/mp4" />
-          Your browser cannot play this video. Use the Watch Demo link below.
+          Your browser cannot play this video. Use the Watch Demo Video link below.
         </video>
       ) : null}
       <a href={field.value} target="_blank" rel="noopener noreferrer">
-        Watch Demo <span aria-hidden="true">↗</span>
+        Watch Demo Video <span aria-hidden="true">↗</span>
       </a>
     </article>
   )
 }
 
-function ResourceCard({ field }) {
+function ResourceCard({ field, label = field.label }) {
   const ready = isFieldReady(field)
 
   return (
     <article className="resource-card">
       <p>External resource</p>
-      <h3>{field.label}</h3>
-      <p>
-        {ready
-          ? 'Verified link available.'
-          : field.guidance}
-      </p>
+      <h3>{label}</h3>
+      {!ready && <p>{field.guidance}</p>}
 
       {ready ? (
         <a
@@ -257,7 +253,7 @@ function ResourceCard({ field }) {
           target="_blank"
           rel="noreferrer"
         >
-          Open verified link
+          {label}
           <span aria-hidden="true">↗</span>
         </a>
       ) : (
@@ -405,8 +401,9 @@ function ProjectDetail({ project }) {
             />
             <ResourceCard
               field={project.detail.repository}
+              label="GitHub Repository"
             />
-            {project.detail.liveDemo && <ResourceCard field={project.detail.liveDemo} />}
+            {project.detail.liveDemo && <ResourceCard field={project.detail.liveDemo} label="Live Demo" />}
           </div>
         </DetailSection>
 

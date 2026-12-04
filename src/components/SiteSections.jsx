@@ -110,7 +110,7 @@ export function Hero() {
           <span>Aspiring full-stack developer</span>
         </h1>
         <p className="hero__intro">
-          A Year 2 Diploma in Information Technology student at Republic Polytechnic,
+          Currently studying for a Diploma in Information Technology at Republic Polytechnic,
           majoring in Full Stack Development.
         </p>
         <div className="hero__actions">
@@ -124,7 +124,7 @@ export function Hero() {
           </Link>
         </div>
         <p className="hero__audience">
-          Portfolio for internship and entry-level development opportunities in Singapore.
+          Academic projects and development work · Singapore.
         </p>
       </div>
 
@@ -183,7 +183,7 @@ export function Portfolio({ featured = false }) {
           label="Selected overview"
           title={featured ? 'Featured work' : 'Portfolio'}
           description="Explore my academic projects, their development processes, technical challenges and my individual contributions."
-        /> : <p className="portfolio-introduction">Explore five academic projects, the skills behind them and my individual contributions. Case studies identify any supporting evidence still being prepared.</p>}
+        /> : <p className="portfolio-introduction">Explore five academic projects, the skills behind them and my individual contributions. Projects identify any supporting evidence still being prepared.</p>}
         {!featured && (
           <nav className="category-filters" aria-label="Project categories">
             {categories.map((label) => (
@@ -261,7 +261,7 @@ export function About() {
           </p>
           <ul className="about__facts" aria-label="Education overview">
             <li><span>School</span> Republic Polytechnic</li>
-            <li><span>Year</span> Year 2</li>
+            <li><span>Course</span> Diploma in Information Technology (in progress)</li>
             <li><span>Major</span> Full Stack Development</li>
           </ul>
           <a className="text-link" href="#skills">
@@ -284,7 +284,7 @@ export function ContactContent() {
           <h2>Let&apos;s start with a hello.</h2>
         </div>
         <p className="site-footer__intro">
-          Connect with me about internship and entry-level development opportunities.
+          Connect with me about development, collaboration and the projects in this portfolio.
         </p>
       </div>
 

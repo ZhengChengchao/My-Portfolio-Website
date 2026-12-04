@@ -25,12 +25,12 @@ export default function HomePage() {
           <p className="eyebrow"><span>01</span> Hello, I&apos;m</p>
           <h1 id="home-heading">Zheng<br />Chengchao<span className="home-hero__period">.</span></h1>
           <p className="home-hero__role">Aspiring Full-Stack Developer</p>
-          <p className="home-hero__intro">A Year 2 Diploma in Information Technology student at Republic Polytechnic, majoring in Full Stack Development. I build practical digital solutions with a focus on usability, logic and continuous improvement.</p>
+          <p className="home-hero__intro">Currently studying for a Diploma in Information Technology at Republic Polytechnic, majoring in Full Stack Development. I build practical digital solutions with a focus on usability, logic and continuous improvement.</p>
           <div className="home-actions">
             <a className="button" href="#featured-work">View featured work <span aria-hidden="true">↗</span></a>
             <Link className="text-link" to="/about">More about me <span aria-hidden="true">→</span></Link>
           </div>
-          <p className="home-hero__note"><span /> Open to internship opportunities · Singapore</p>
+          <p className="home-hero__note">Based in Singapore</p>
         </div>
         <DeveloperWorkspace />
       </section>
@@ -42,7 +42,7 @@ export default function HomePage() {
         </div>
         {project && (
           <article className="home-feature">
-            <Link className="home-feature__preview" to={`/portfolio/${project.id}`} aria-label="View the CampusCycle case study">
+            <Link className="home-feature__preview" to={`/portfolio/${project.id}`} aria-label="View the CampusCycle project">
               <div className="home-feature__browser" aria-hidden="true"><span>● ● ●</span><span>CampusCycle / application preview</span></div>
               <img src={project.thumbnail.value} alt="CampusCycle student marketplace interface" loading="lazy" />
             </Link>
@@ -52,7 +52,7 @@ export default function HomePage() {
               <p>{project.summary.value}</p>
               <p className="home-feature__contribution"><span>My focus</span> The reservation workflow, from requesting an item to arranging a meetup and completing the exchange.</p>
               <ul className="home-tags">{project.detail.technologies.value.map((tool) => <li key={tool}>{tool}</li>)}</ul>
-              <Link className="text-link" to={`/portfolio/${project.id}`}>Explore case study <span aria-hidden="true">↗</span></Link>
+              <Link className="text-link" to={`/portfolio/${project.id}`}>Explore project <span aria-hidden="true">↗</span></Link>
             </div>
           </article>
         )}
@@ -66,14 +66,14 @@ export default function HomePage() {
 
       <section className="home-section shell home-about" aria-labelledby="quick-about-heading">
         <div><p className="eyebrow"><span>04</span> The person behind the code</p><h2 id="quick-about-heading">Curious by nature.<br /><span>Developer in progress.</span></h2></div>
-        <div><p>I enjoy combining technical problem-solving with creativity to build practical digital solutions. My focus is on making interfaces usable, thinking through the logic and improving as I learn.</p><p>I am working towards becoming a full-stack developer and looking for internship opportunities where I can keep learning and contribute to a team.</p><Link className="text-link" to="/about">Get to know me <span aria-hidden="true">→</span></Link></div>
+        <div><p>I enjoy combining technical problem-solving with creativity to build practical digital solutions. My focus is on making interfaces usable, thinking through the logic and improving as I learn.</p><p>I am working towards becoming a full-stack developer, with a focus on continuous learning and contributing to a team.</p><Link className="text-link" to="/about">Get to know me <span aria-hidden="true">→</span></Link></div>
       </section>
 
       <section className="home-section shell" aria-labelledby="home-contact-heading">
         <div className="home-contact">
           <p className="eyebrow"><span>05</span> Let&apos;s connect</p>
-          <h2 id="home-contact-heading">Have an opportunity in mind?</h2>
-          <p>I would be happy to talk about internships, development and the work in this portfolio.</p>
+          <h2 id="home-contact-heading">Let&apos;s talk development.</h2>
+          <p>I would be happy to talk about development, collaboration and the work in this portfolio.</p>
           <div className="home-actions">
             <a className="button" href="mailto:zhengchengchao07@gmail.com">Say hello <span aria-hidden="true">↗</span></a>
             <a className="text-link" href="https://github.com/ZhengChengchao" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
