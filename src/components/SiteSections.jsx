@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import monogramUrl from '../../portfolio_logo.png'
 import ProjectCard from './ProjectCard.jsx'
 import { projects, isFieldReady } from '../data/projects.js'
 import { skills } from '../data/skills.js'
@@ -43,7 +42,7 @@ function SkillEvidence({ skill }) {
 function Monogram({ compact = false }) {
   return (
     <span className={`monogram ${compact ? 'monogram--compact' : ''}`}>
-      <img src={monogramUrl} alt="ZC monogram" />
+      <img src={compact ? '/brand/zc-dark.png' : '/brand/zc-light.png'} alt={compact ? '' : 'ZC monogram'} width={compact ? 192 : undefined} height={compact ? 130 : undefined} />
     </span>
   )
 }
@@ -91,7 +90,7 @@ export function Header() {
   return (
     <header className="site-header">
       <div className="site-header__inner shell">
-        <Link className="brand" to="/" onClick={closeNavigation}>
+        <Link className="brand" to="/" onClick={closeNavigation} aria-label="Zheng Chengchao — Home">
           <Monogram compact />
           <span className="brand__name">Zheng Chengchao</span>
         </Link>
@@ -328,7 +327,7 @@ export function Footer() {
   return (
     <footer className="site-footer">
       <div className="shell site-footer__bottom">
-        <Link className="brand brand--footer" to="/">
+        <Link className="brand brand--footer" to="/" aria-label="Zheng Chengchao — Home">
           <Monogram compact />
           <span className="brand__name">Zheng Chengchao</span>
         </Link>

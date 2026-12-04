@@ -27,7 +27,9 @@ npm run build
 - `src/pages/` contains Home, About, Portfolio, Contact and Project Detail page components.
 - `src/components/SiteSections.jsx` contains the reused header, footer and content sections.
 - `src/styles.css` contains the colour system, typography, component styling and responsive breakpoints.
-- `portfolio_logo.png` is the original ZC monogram used by the interface and browser icon.
+- `public/brand/zc-light.png` is the unchanged original ZC monogram for light backgrounds.
+- `public/brand/zc-dark.png` is the transparent variant used by the dark navbar and footer.
+- `public/brand/zc-favicon.png` is the browser icon. Public brand assets use root-relative `/brand/` URLs.
 
 Project details, screenshots, skills and contact links are deliberately labelled as placeholders until verified content is available.
 
