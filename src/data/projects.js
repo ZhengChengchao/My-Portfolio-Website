@@ -358,8 +358,8 @@ function academicProject({ id, number, title, category, summary, technologies, c
 }
 
 const nourishLink = academicProject({
-  id: 'nourishlink', number: '02', title: 'NourishLink — AI-Powered Food Rescue Logistics Platform',
-  category: 'Web Development / AI & Automation',
+  id: 'nourishlink', number: '02', title: 'NourishLink — AI-Assisted Food Rescue Platform',
+  category: 'Full-Stack Development / AI & Automation',
   summary: 'A food-rescue prototype connecting restaurant surplus, volunteer pickups and partner receipt tracking.',
   technologies: ['React', 'TypeScript', 'Supabase', 'n8n', 'Telegram'],
   repository: 'https://github.com/ZhengChengchao/C240_Team5_FA_NourishLink',
@@ -412,40 +412,72 @@ setScreenshots(pokemonCards,
 // Case-study text below comes from the four student-supplied project write-ups,
 // repository source and the ModuleGo FA presentation/journal. Reflections are
 // identified as learning points; unknown AI history remains explicitly missing.
-nourishLink.detail.overview = readyField('Project overview', [
-  'NourishLink is a team-developed food-rescue prototype connecting restaurant surplus food, volunteer pickups and partner organisations. It explores how a shared platform and automated workflows can make food redistribution easier to coordinate.',
-  'The prototype brings together surplus information, pickup coordination and partner receipt tracking. My role was Team Captain and Technical Integrator, rather than sole developer of the application.',
+// Approved HR-friendly text checked against the group report, FA slides,
+// individual learning journey and supplied source ZIP.
+nourishLink.detail.overview = readyField("Project overview", [
+  "NourishLink is a food rescue prototype developed to address food waste and support community food redistribution in Singapore.",
+  "The platform connects restaurants, verified volunteers and partner organisations. Restaurants can submit surplus food, volunteers can arrange collections, and partner organisations can review completed deliveries.",
+  "Our team explored how a shared database, AI-assisted workflows and automation could make food rescue coordination more organised and accountable.",
 ])
-nourishLink.detail.objectives = readyField('Problem and objectives', [
-  'Food redistribution needs coordination between restaurants, volunteers and partner organisations. Provide a shared place for surplus and pickup information.',
-  'Connect the interface, Supabase data and automation so participants can follow a consistent workflow.',
-  'Explore volunteer dispatch through n8n and Telegram as part of a team prototype.',
-], 'list')
-nourishLink.detail.roleAndContributions = readyField('My role and contributions', [
-  'Served as Team Captain and coordinated development and prototype integration.',
-  'Integrated the React/TypeScript frontend with Supabase.',
-  'Connected n8n and Telegram workflows for restaurant surplus ingestion and volunteer operations.',
-  'Helped connect the team’s components and supported demonstration of the solution. Other features, including the public FAQ chatbot, were team contributions.',
-], 'list')
-nourishLink.detail.developmentProcess = readyField('Development process', [
-  { title: 'Map the Food-Rescue Process', description: 'The team identified how surplus information, volunteer pickups and partner receipt tracking should connect.' },
-  { title: 'Integrate the Interface and Data', description: 'I connected the React/TypeScript interface to Supabase so the prototype could work with shared surplus and volunteer information.' },
-  { title: 'Connect Automation', description: 'The ingestion webhook records surplus submissions. The Telegram workflow checks volunteer identity before enabling pickup operations.' },
-  { title: 'Bring the Prototype Together', description: 'I supported team coordination and integration for demonstration. The exact milestone dates and final evaluation evidence are still needed.' },
-], 'process')
-nourishLink.detail.challengesAndSolutions = readyField('Challenges and learning', [
-  { challenge: 'Connecting Different Components', solution: 'The interface, database and workflows needed to exchange the same information. I focused on integration across these parts. Learning reflection: a useful feature also needs to fit the wider user journey.' },
-  { challenge: 'Separating Volunteer Operations from Public Access', solution: 'Repository evidence shows a Telegram identity check before the workflow enables pickup operations, with an access-denied branch. This documents the workflow design, not an independent security audit.' },
-  { challenge: 'Documenting a Specific Integration Issue', solution: '[EVIDENCE NEEDED] Add one actual technical incident, the change made and its observed result. The supplied write-up does not establish a specific failure and resolution.' },
-], 'pairs')
+nourishLink.detail.objectives = readyField("Project objectives", [
+  "Help restaurants make edible surplus food available before it goes to waste.",
+  "Allow verified volunteers to discover and claim collection tasks.",
+  "Provide partner organisations with clear pickup and delivery records.",
+  "Demonstrate how AI and automation can support food rescue operations.",
+], "list")
+nourishLink.detail.roleAndContributions = readyField("My role and contributions", [
+  "As the lead product and technical integrator, I focused on connecting the different parts of NourishLink into a working demonstration.",
+  "Built and refined the React-based website, including its dashboards, navigation and responsive layouts.",
+  "Connected the website to Supabase so restaurants, volunteers, food listings and pickups could share updated information.",
+  "Developed the restaurant surplus submission form and the volunteer search, claim and delivery completion workflow.",
+  "Created partner organisation views to display volunteer activity and delivery records.",
+  "Built a role-based mobile app emulator within the website to demonstrate the restaurant, volunteer and partner experiences.",
+  "Integrated Google Maps to help volunteers locate food collection points.",
+  "Prepared n8n and Telegram workflows to demonstrate automated food submissions and volunteer coordination.",
+  "Integrated a teammate's Botpress FAQ chatbot into the website.",
+  "Supported deployment, documentation, presentation materials and final prototype integration.",
+  "Team ownership: Denas developed the Botpress chatbot; I integrated it into the website. Denna developed the separate Flutter mobile app. My mobile contribution was the web-based role-based app emulator.",
+], "list")
+nourishLink.detail.technologies = readyField("Technologies used", [
+  "React",
+  "TypeScript",
+  "Vite",
+  "Supabase",
+  "PostgreSQL",
+  "n8n",
+  "Telegram Bot",
+  "Botpress integration",
+  "OpenRouter",
+  "Python MCP prototype",
+  "Google Maps JavaScript API",
+  "GitHub",
+  "Vercel",
+], "tags")
+nourishLink.detail.developmentProcess = readyField("Development process", [
+  {"title":"Planning the Food Rescue Workflow","description":"Our team developed the idea of connecting restaurants with verified volunteers and partner organisations. We identified the information needed to manage surplus food, pickups and completed deliveries."},
+  {"title":"Building the Database and Website","description":"I helped develop the database structure and connected the React website to Supabase. This allowed the prototype to share information across its dashboards and workflows."},
+  {"title":"Developing the Main User Workflows","description":"I implemented restaurant surplus submissions, volunteer search and collection features, and partner receipt views. These features demonstrated how food could move from restaurant availability to completed collection."},
+  {"title":"Improving the User Experience","description":"I refined the website's layout, search and scrolling behaviour, mobile navigation and loading states. I also created a role-based mobile app emulator to demonstrate how different users would interact with the platform."},
+  {"title":"Integrating Automation and AI","description":"I worked on n8n and Telegram workflow demonstrations for food submissions and volunteer coordination. I also integrated the team's Botpress FAQ chatbot while keeping public enquiries separate from volunteer operations."},
+  {"title":"Testing and Preparing the Final Prototype","description":"I tested database loading, submission forms, volunteer workflows and responsive layouts. I then helped prepare the deployed website, supporting documentation and presentation evidence."},
+], "process")
+nourishLink.detail.challengesAndSolutions = readyField("Challenges and solutions", [
+  {"challenge":"Connecting Different Systems","solution":"The prototype included a website, database, maps and automation tools that needed to work together. I connected the main user workflows through Supabase and organised how the different components accessed shared information."},
+  {"challenge":"Preventing Confusing Data During Loading","solution":"The website briefly displayed default demonstration data before the database finished loading, which could confuse users. I improved the loading behaviour so the interface could distinguish between connected information and demonstration data."},
+  {"challenge":"Improving Mobile Usability","solution":"Some navigation controls and layouts did not work well on smaller screens. I added mobile-friendly navigation and improved the scrolling and spacing of the forms, maps and app emulator."},
+  {"challenge":"Choosing a Practical Mobile Prototype","solution":"Building a separate native mobile app would have increased the scope of my contribution and made integration more complicated. I developed a role-based mobile app emulator within the website, allowing the team to demonstrate the intended experience without depending on another native application."},
+  {"challenge":"Separating Public AI Assistance from Volunteer Operations","solution":"Public chatbot questions and volunteer pickup activities require different levels of access. We separated the Botpress FAQ chatbot from the n8n and Telegram volunteer workflows. The automation prototype checks whether a Telegram user is registered before proceeding with volunteer operations."},
+], "pairs")
 nourishLink.detail.aiAssistanceAndReferences = readyField('AI assistance and references', [
   '[AI USAGE DETAILS NEEDED] Confirm the actual coding tools, prompts and reviewed suggestions used during development. The presence of an AI workflow does not establish coding-assistance history.',
   'Sources: student-supplied NourishLink project write-up and resume contribution summary; repository README and n8n-workflows/README.md at https://github.com/ZhengChengchao/C240_Team5_FA_NourishLink.',
 ], 'list')
-nourishLink.detail.outcome = readyField('Final outcome', [
-  'The team produced a food-rescue prototype connecting surplus information, volunteer coordination and partner receipt tracking. The supplied screenshots show the web-based app emulator, dashboard and operations model, surplus submission, map handoff and Telegram interactions. Two original n8n workflow screenshots document the automation layer.',
-  'The app emulator uses prototype sign-in for demonstration, rather than production authentication. Dashboard figures are demonstration data, not measured food-rescue impact.',
-  '[INFORMATION NEEDED] Final presentation or evaluation evidence.',
+nourishLink.detail.outcome = readyField("Final outcome", [
+  "Our team developed a connected food rescue prototype combining a website, shared database, role-based workflows and AI-assisted automation.",
+  "My main contribution was bringing the different systems together into a working demonstration and improving how users interacted with them.",
+  "The project strengthened my skills in frontend development, database integration, system integration and problem-solving.",
+  "It also taught me the importance of designing systems around user responsibilities, reliable information and clear operational workflows.",
+  "Prototype limitation: NourishLink was developed for an academic demonstration. Its dashboard figures are demonstration data, and the project was not deployed as a real-world food rescue service.",
 ])
 setScreenshots(nourishLink, [
   'nourishlink-app-emulator.png',

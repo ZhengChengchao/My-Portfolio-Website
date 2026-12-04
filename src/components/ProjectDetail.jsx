@@ -226,7 +226,7 @@ function DemoVideo({ field, projectTitle }) {
   const isMp4 = /\.mp4(?:[?#]|$)/i.test(field.value)
 
   return (
-    <article className="resource-card resource-card--video">
+    <article className="project-demo">
       <h3>Demo Video</h3>
       {youtubeId ? (
         <iframe
@@ -245,31 +245,27 @@ function DemoVideo({ field, projectTitle }) {
           Your browser cannot play this video. Use the Watch Demo Video link below.
         </video>
       ) : null}
-      <a href={field.value} target="_blank" rel="noopener noreferrer">
+      <a className="project-demo__fallback" href={field.value} target="_blank" rel="noopener noreferrer">
         Watch Demo Video <span aria-hidden="true">↗</span>
       </a>
     </article>
   )
 }
 
-function ResourceCard({ field, label = field.label }) {
+function ResourceCard({ field, label, description, repository }) {
   if (!isResourceReady(field)) return null
 
   return (
-    <article className="resource-card">
-      <p>External resource</p>
-      <h3>{label}</h3>
-
-      <a
-          href={field.value}
-          target="_blank"
-          rel="noreferrer"
-        >
-          {label}
-          <span aria-hidden="true">↗</span>
-        </a>
-
-    </article>
+    <a className="resource-card" href={field.value} target="_blank" rel="noopener noreferrer">
+      <svg className="resource-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+        {repository ? <><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16" /></> : <><circle cx="12" cy="12" r="9" /><ellipse cx="12" cy="12" rx="4" ry="9" /><path d="M3 12h18" /></>}
+      </svg>
+      <span className="resource-card__copy">
+        <span className="resource-card__title">{label}</span>
+        <span className="resource-card__description">{description}</span>
+      </span>
+      <span className="resource-card__arrow" aria-hidden="true">↗</span>
+    </a>
   )
 }
 
@@ -282,8 +278,8 @@ function ProjectDetail({ project }) {
   const hasThumbnail = isFieldReady(project.thumbnail)
   const hasVideo = isResourceReady(project.detail.demoVideo)
   const resourceLinks = [
-    { field: project.detail.repository, label: 'GitHub Repository' },
-    { field: project.detail.liveDemo, label: 'Live Demo' },
+    { field: project.detail.repository, label: 'GitHub Repository', description: 'Explore the source code', repository: true },
+    { field: project.detail.liveDemo, label: 'Live Demo', description: 'Explore the live application', repository: false },
   ].filter(({ field }) => isResourceReady(field))
 
   return (
@@ -398,7 +394,7 @@ function ProjectDetail({ project }) {
         >
           {hasVideo && <DemoVideo field={project.detail.demoVideo} projectTitle={title} />}
           {resourceLinks.length > 0 && <div className="resource-grid" data-count={resourceLinks.length}>
-            {resourceLinks.map(({ field, label }) => <ResourceCard key={label} field={field} label={label} />)}
+            {resourceLinks.map((resource) => <ResourceCard key={resource.label} {...resource} />)}
           </div>}
         </DetailSection>}
 
