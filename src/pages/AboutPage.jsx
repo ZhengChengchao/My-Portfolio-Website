@@ -66,7 +66,9 @@ export default function AboutPage() {
           ))}
         </div>
         <h2>Resume / CV</h2>
-        <p>A verified CV is not available to download yet.</p>
+        <a className="button" href="/resume/Zheng_Chengchao_Resume.pdf" download="Zheng_Chengchao_Resume.pdf">
+          Download Resume <span aria-hidden="true">↓</span>
+        </a>
       </section>
     </div>
   )
