@@ -4,7 +4,6 @@ import './AboutPage.css'
 export default function AboutPage() {
   return (
     <div className="about-page">
-      <div className="shell page-intro"><h1>About Me</h1></div>
       <About />
       <section className="section shell" aria-labelledby="education-title">
         <h2 id="education-title">Education</h2>
@@ -65,10 +64,7 @@ export default function AboutPage() {
             </article>
           ))}
         </div>
-        <h2>Resume / CV</h2>
-        <a className="button" href="/resume/Zheng_Chengchao_Resume.pdf" download="Zheng_Chengchao_Resume.pdf">
-          Download Resume <span aria-hidden="true">↓</span>
-        </a>
+
       </section>
     </div>
   )

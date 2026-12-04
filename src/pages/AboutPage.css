@@ -1,5 +1,9 @@
 .about-page .section { padding-block: 40px; }
-.about-page .about { padding-top: 12px; }
+.about-page .about { padding-top: 32px; }
+.about-page .about h1 { margin: 0; font-family: var(--heading); font-size: clamp(2rem, 3.8vw, 3.5rem); font-weight: 500; letter-spacing: -.04em; line-height: 1.12; }
+.about-page .about h1 span { color: var(--muted); }
+.about__profile { width: 100%; max-width: 220px; display: grid; gap: 18px; }
+.about__profile .button { width: 100%; padding-inline: 10px; justify-content: center; gap: 8px; }
 .about-skill-tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 24px 0 0; padding: 0; }
 .about-skill-tags li { padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; color: var(--muted); font-size: .8rem; }
 .about-page .education-card { padding: 24px; }
@@ -21,6 +25,7 @@
 .about-credentials li + li { border-top: 1px solid var(--border); padding-top: 16px; }
 .about-credentials p { margin: 0; font-size: .8rem; }
 @media (max-width: 860px) {
+  .about__profile { max-width: 180px; }
   .about-page .journey-timeline { grid-template-columns: 1fr; border-top: 0; border-left: 1px solid var(--border); padding: 0 0 0 24px; gap: 20px; }
   .about-page .journey-timeline li::before { top: 18px; left: -29px; }
 }

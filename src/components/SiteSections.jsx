@@ -263,9 +263,9 @@ export function About() {
       <div className="shell about__grid">
         <div className="about__aside">
           <p className="eyebrow">About me</p>
-          <p>Student · Developer in progress</p>
         </div>
         <div className="about__content">
+          <div className="about__profile">
           <div className="about__photo">
           <img
             src="/images/profile.jpg"
@@ -273,11 +273,15 @@ export function About() {
             loading="lazy"
           />
           </div>
+        <a className="button" href="/resume/Zheng_Chengchao_Resume.pdf" download="Zheng_Chengchao_Resume.pdf">
+          Download Resume <span aria-hidden="true">↓</span>
+        </a>
+          </div>
           <div className="about__text">
-          <h2 id="about-title">
+          <h1 id="about-title">
             Technical problem-solving,
             <span> shaped by creativity.</span>
-          </h2>
+          </h1>
           <p>
             I enjoy understanding how an application works, from the interface people
             use to the logic and data behind it. Through academic projects, I am
@@ -295,47 +299,26 @@ export function About() {
 }
 
 export function ContactContent() {
+  const contacts = [
+    { label: 'Email', text: 'zhengchengchao07@gmail.com', href: 'mailto:zhengchengchao07@gmail.com' },
+    { label: 'LinkedIn', text: 'linkedin.com/in/zhengchengchao', href: 'https://www.linkedin.com/in/zhengchengchao' },
+    { label: 'GitHub', text: 'github.com/ZhengChengchao', href: 'https://github.com/ZhengChengchao' },
+  ]
+
   return (
-    <section className="site-footer" id="contact" aria-label="Contact information">
-      <div className="shell site-footer__top">
-        <div>
-          <p className="eyebrow">Contact</p>
-          <h2>Let&apos;s start with a hello.</h2>
-        </div>
-        <p className="site-footer__intro">
-          Connect with me about development, collaboration and the projects in this portfolio.
-        </p>
-      </div>
-
-      <div className="shell contact-list" aria-label="Contact information">
-        <div className="contact-item">
-          <span>Email</span>
-          <a href="mailto:zhengchengchao07@gmail.com">
-            zhengchengchao07@gmail.com
+    <section className="contact-page shell" aria-labelledby="contact-heading">
+      <h1 id="contact-heading">Let&apos;s start with a hello.</h1>
+      <p className="contact-page__intro">Connect with me about development, collaboration and the projects in this portfolio.</p>
+      <div className="contact-page__methods">
+        {contacts.map((contact) => (
+          <a className="contact-page__row" key={contact.label} href={contact.href}
+            target={contact.label === 'Email' ? undefined : '_blank'}
+            rel={contact.label === 'Email' ? undefined : 'noopener noreferrer'}>
+            <span className="contact-page__label">{contact.label}</span>
+            <span>{contact.text}</span>
+            <span className="contact-page__arrow" aria-hidden="true">↗</span>
           </a>
-        </div>
-
-        <div className="contact-item">
-          <span>LinkedIn</span>
-          <a
-            href="https://www.linkedin.com/in/zhengchengchao"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            linkedin.com/in/zhengchengchao
-          </a>
-        </div>
-
-        <div className="contact-item">
-          <span>GitHub</span>
-          <a
-            href="https://github.com/ZhengChengchao"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            github.com/ZhengChengchao
-          </a>
-        </div>
+        ))}
       </div>
     </section>
   )
