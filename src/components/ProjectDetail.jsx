@@ -132,7 +132,7 @@ function ChallengesField({ field }) {
   )
 }
 
-function OutcomeField({ field }) {
+function OutcomeField({ field, groups, travelGallery = false }) {
   const items = field.value ?? []
   const images = items.filter((item) => typeof item?.src === 'string' && item.src.trim())
   const [selectedIndex, setSelectedIndex] = useState(null)
@@ -152,46 +152,60 @@ function OutcomeField({ field }) {
     openerRef.current?.focus()
   }
 
+  const renderImage = (item) => {
+    const index = items.indexOf(item)
+    return (
+      <figure
+        className="outcome-card"
+        key={`${field.label}-${index + 1}`}
+      >
+        {images.includes(item) ? (
+          <a
+            className="outcome-card__image-link"
+            href={item.src}
+            aria-label={`Enlarge screenshot ${index + 1}: ${item.alt ?? item.caption ?? 'Project screenshot'}`}
+            aria-haspopup="dialog"
+            onClick={(event) => openLightbox(event, item)}
+          >
+            <img
+              src={item.src}
+              alt={item.alt ?? ''}
+              loading="lazy"
+              style={item.background ? { background: item.background, objectFit: 'contain' } : undefined}
+            />
+          </a>
+        ) : (
+          <div className="outcome-card__placeholder">
+            <span>Screenshot {index + 1}</span>
+            <strong>Pending</strong>
+          </div>
+        )}
+
+        <figcaption>
+          {item.caption ?? '[Verified caption to add]'}
+        </figcaption>
+      </figure>
+    )
+  }
+
   return (
     <>
       {!isFieldReady(field) && (
         <PendingContent field={field} compact />
       )}
 
-      <div className="outcome-grid">
-        {items.map((item, index) => (
-          <figure
-            className="outcome-card"
-            key={`${field.label}-${index + 1}`}
-          >
-            {images.includes(item) ? (
-              <a
-                className="outcome-card__image-link"
-                href={item.src}
-                aria-label={`Enlarge screenshot ${index + 1}: ${item.alt ?? item.caption ?? 'Project screenshot'}`}
-                aria-haspopup="dialog"
-                onClick={(event) => openLightbox(event, item)}
-              >
-                <img
-                  src={item.src}
-                  alt={item.alt ?? ''}
-                  loading="lazy"
-                  style={item.background ? { background: item.background, objectFit: 'contain' } : undefined}
-                />
-              </a>
-            ) : (
-              <div className="outcome-card__placeholder">
-                <span>Screenshot {index + 1}</span>
-                <strong>Pending</strong>
+      {groups ? (
+        <div className="artwork-groups">
+          {groups.map((group) => (
+            <section className={`artwork-group artwork-group--${group.layout}`} key={group.title} aria-label={group.title}>
+              <h3>{group.title}</h3>
+              <div className="artwork-group__images">
+                {group.files.map((file) => items.find((item) => item.src?.endsWith('/' + file))).filter(Boolean).map(renderImage)}
               </div>
-            )}
-
-            <figcaption>
-              {item.caption ?? '[Verified caption to add]'}
-            </figcaption>
-          </figure>
-        ))}
-      </div>
+            </section>
+          ))}
+        </div>
+      ) : <div className={`outcome-grid${travelGallery ? ' outcome-grid--travel' : ''}`}>{items.map(renderImage)}</div>}
       {selectedIndex !== null && images.length > 0 && (
         <Lightbox
           images={images}
@@ -283,7 +297,7 @@ function ProjectDetail({ project }) {
   ].filter(({ field }) => isResourceReady(field))
 
   return (
-    <article className={`project-detail ${project.mobile ? 'project-detail--mobile' : ''}`}>
+    <article className={`project-detail ${project.mobile ? 'project-detail--mobile' : ''} ${project.artwork ? 'project-detail--artwork' : ''}`}>
       <div className="shell">
         <Link
           className="project-detail__back"
@@ -317,7 +331,7 @@ function ProjectDetail({ project }) {
             {hasThumbnail ? (
               <img
                 src={project.thumbnail.value}
-                alt={`${title} application overview`}
+                alt={`${title} ${project.artwork ? 'campaign artwork' : 'application overview'}`}
                 className="project-detail__hero-image"
               />
             ) : (
@@ -383,10 +397,14 @@ function ProjectDetail({ project }) {
         <DetailSection
           title="Screenshots and Final Outcome"
         >
-          <OutcomeField
-            field={project.detail.screenshotsAndOutcome}
-          />
-          {project.detail.outcome && <div className="detail-content"><h3>Final outcome</h3><TextField field={project.detail.outcome} /></div>}
+          <div className="gallery-outcome">
+            <OutcomeField
+              field={project.detail.screenshotsAndOutcome}
+              groups={project.artworkGroups}
+              travelGallery={project.id === 'travel-list-app'}
+            />
+            {project.detail.outcome && <div className="detail-content final-outcome"><h3>Final outcome</h3><TextField field={project.detail.outcome} /></div>}
+          </div>
         </DetailSection>
 
         {(hasVideo || resourceLinks.length > 0) && <DetailSection

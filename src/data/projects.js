@@ -613,6 +613,120 @@ for (const project of [nourishLink, moduleGo, travelList, pokemonCards]) {
   project.caseStudyStatus = 'Project documented · AI disclosure pending'
 }
 
+// Combined C257 CA1, CA2 and FA showcase; webpage artwork is not a deployed app.
+const growWithTheFlow = academicProject({
+  id: 'grow-with-the-flow', number: '06',
+  title: 'Grow with the Flow — SG Green Plan 2030 Campaign Design',
+  category: 'UI/UX & Visual Design',
+  summary: 'An individual C257 Fundamentals of Design campaign combining research, visual identity, EDM, social graphics, four webpage concepts and three chat stickers.',
+  technologies: ['Adobe Illustrator', 'Adobe Photoshop'],
+})
+growWithTheFlow.artwork = true
+growWithTheFlow.artworkGroups = [
+  { title: 'Campaign Identity', layout: 'identity', files: ['campaign-mood-board.png', 'campaign-edm.png'] },
+  { title: 'Campaign Graphics', layout: 'graphics', files: ['digital-banner.png', 'instagram-grid.png'] },
+  { title: 'Webpage Designs', layout: 'webpages', files: ['webpage-home.png', 'webpage-about.png', 'webpage-events.png', 'webpage-contact.png'] },
+  { title: 'Additional Assets', layout: 'additional', files: ['chat-sticker-collection.png'] },
+]
+growWithTheFlow.caseStudyStatus = 'Design project documented'
+growWithTheFlow.thumbnail = readyField('Campaign preview', '/images/projects/grow-with-the-flow/digital-banner.png', 'media')
+growWithTheFlow.detail.overview = readyField("Project overview", [
+  "Grow with the Flow is a sustainability awareness campaign I designed around the *City in Nature* pillar of Singapore's Green Plan 2030.",
+  "The campaign encourages young people to take small but meaningful actions, such as planting native species, connecting green spaces and participating in environmental activities.",
+  "I developed a consistent visual identity across an electronic direct mail (EDM) design, social media graphics, four webpage designs and a set of chat stickers.",
+  "Target audience: Singapore-based students and young adults, approximately 17–30 years old, who are interested in sustainability but may need simple, accessible ways to get involved.",
+  "These are campaign and webpage design concepts, not a functioning or deployed website."
+])
+growWithTheFlow.detail.objectives = readyField("Project objectives", [
+  "Encourage young people to participate in environmental activities.",
+  "Communicate sustainability messages through simple, engaging visuals.",
+  "Create a recognisable identity across different digital platforms.",
+  "Guide audiences from awareness towards participation through clear calls to action."
+], "list")
+growWithTheFlow.detail.roleAndContributions = readyField("My role and contributions", [
+  "I independently developed the campaign's design direction and visual materials.",
+  "Developed the Grow with the Flow campaign concept around the City in Nature theme.",
+  "Researched visual references and created a mood board to establish the design direction.",
+  "Designed a nature-inspired colour palette and selected typography for consistent branding.",
+  "Created vector illustrations, icons and campaign graphics.",
+  "Designed an EDM with clear messaging, visual hierarchy and a prominent call to action.",
+  "Produced a digital banner and Instagram grid for social media communication.",
+  "Designed four webpages: Home, About, Events and Contact.",
+  "Created three branded chat stickers to encourage everyday engagement with the campaign.",
+  "Refined visual elements and layouts to maintain consistency across the different formats."
+], "list")
+growWithTheFlow.detail.technologies = readyField("Tools and skills", [
+  "Adobe Illustrator",
+  "Adobe Photoshop",
+  "Visual Identity",
+  "Layout Design",
+  "Typography",
+  "Colour Theory",
+  "Vector Illustration",
+  "Digital Campaign Design",
+  "Visual Hierarchy",
+  "Alignment",
+  "Proximity",
+  "Consistency",
+  "Human-Centred Design"
+], "tags")
+growWithTheFlow.detail.developmentProcess = readyField("Development process", [
+  {
+    "title": "Research and Campaign Planning",
+    "description": "I selected the City in Nature pillar of the SG Green Plan 2030 and developed a campaign aimed at encouraging community participation in sustainability activities."
+  },
+  {
+    "title": "Establishing the Visual Identity",
+    "description": "I created a mood board and defined a muted green, teal and cream colour palette. I selected typography and developed organic illustrations inspired by urban greenery and flowing water."
+  },
+  {
+    "title": "Designing the EDM",
+    "description": "I organised the campaign message into three main actions: Grow, Flow and Thrive. I used clear headings, illustrations and a prominent call-to-action button to guide the reader through the design."
+  },
+  {
+    "title": "Expanding into Social Media",
+    "description": "I adapted the campaign identity into a digital banner and Instagram grid, maintaining consistent colours, illustrations and messaging."
+  },
+  {
+    "title": "Designing Webpages and Chat Stickers",
+    "description": "I created four webpage designs and a set of three chat stickers. A flowing river became the main visual element connecting the webpage sections, while the stickers brought campaign messages into everyday conversations."
+  },
+  {
+    "title": "Refining the Final Designs",
+    "description": "I improved alignment, spacing and visual consistency across the materials. I also refined illustration details and adjusted layouts so that important information remained clear and readable."
+  }
+], "process")
+growWithTheFlow.detail.challengesAndSolutions = readyField("Challenges and solutions", [
+  {
+    "challenge": "Maintaining Consistent Branding",
+    "solution": "The campaign needed to work across different formats, including a vertical EDM, social media graphics, webpage designs and chat stickers. I established a shared colour palette, typography and illustration style so that each design remained recognisable as part of the same campaign."
+  },
+  {
+    "challenge": "Creating a Clear Visual Journey",
+    "solution": "The four webpage designs contained different types of information, which could make the experience feel disconnected. I used a flowing river illustration to connect the pages visually and guide attention through the campaign content."
+  },
+  {
+    "challenge": "Balancing Illustrations and Readability",
+    "solution": "Detailed nature illustrations sometimes competed with headings and other important information. I simplified visual elements, refined spacing and used consistent alignment to give important messages greater emphasis."
+  },
+  {
+    "challenge": "Refining Design Assets",
+    "solution": "Some early reference and AI-assisted graphics required further editing before they could fit the campaign's visual identity. I refined shapes, simplified details and adjusted colours in Adobe Illustrator to create a more consistent final result."
+  }
+], "pairs")
+growWithTheFlow.detail.outcome = readyField("Final outcome", [
+  "I completed a visual campaign package that applies one consistent design identity across multiple digital formats.",
+  "The project helped me strengthen my understanding of visual hierarchy, typography, layout, illustration and cross-platform branding.",
+  "It also taught me how to balance creative visuals with clear communication and make design decisions based on the needs of the intended audience."
+])
+growWithTheFlow.detail.aiAssistanceAndReferences = readyField("AI assistance and references", [
+  "Sources: supplied C257 CA1 and FA presentations and original CA1, CA2 and FA artwork ZIPs.",
+  "FA presentation documents AI-assisted exploration and sticker references, followed by manual Illustrator refinement and final design decisions."
+], "list")
+setScreenshots(growWithTheFlow,
+  ['campaign-mood-board.png', 'campaign-edm.png', 'digital-banner.png', 'instagram-grid.png', 'webpage-home.png', 'webpage-about.png', 'webpage-events.png', 'webpage-contact.png', 'chat-sticker-collection.png'],
+  ['Campaign mood board — colour palette, typography and visual references (CA1).', 'Electronic direct mail — Grow, Flow and Thrive campaign artwork (CA1).', 'Digital banner — landscape sustainability campaign design (CA2).', 'Instagram grid — nine-panel campaign composition (CA2).', 'Final Home webpage design concept (FA).', 'Final About webpage design concept (FA).', 'Final Events webpage design concept (FA).', 'Final Contact webpage design concept (FA).', 'Three chat stickers — LET’S GROW!, GO WITH THE FLOW! and I’M IN! (FA).'])
+
 // Collaboration types supplied by the student; the resume does not label these explicitly.
 // CampusCycle and NourishLink also have team evidence in their repository READMEs.
 export const projectFilters = [
@@ -621,13 +735,14 @@ export const projectFilters = [
   { id: 'modulego', label: 'DevOps', projectType: 'team' },
   { id: 'travel-list-app', label: 'React', projectType: 'individual' },
   { id: 'pokemon-cards', label: 'Mobile Apps', projectType: 'individual' },
+  { id: 'grow-with-the-flow', label: 'UI/UX & Visual Design', projectType: 'individual' },
 ]
 
 export const projectTypeLabels = { team: 'Team Project', individual: 'Individual Project' }
 
 export const projects = [
   { ...campusCycleProject, status: 'Academic team project', caseStudyStatus: 'Project documented', detail: { ...campusCycleProject.detail, liveDemo: readyField('Live demo', 'https://c237-software-development-ca-2-nu.vercel.app/', 'link') } },
-  nourishLink, moduleGo, travelList, pokemonCards,
+  nourishLink, moduleGo, travelList, pokemonCards, growWithTheFlow,
 ].map((project) => {
   const classification = projectFilters.find((item) => item.id === project.id)
   return { ...project, projectType: classification.projectType, filterLabel: classification.label }

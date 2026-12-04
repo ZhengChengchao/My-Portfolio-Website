@@ -210,7 +210,7 @@ export function Portfolio({ featured = false }) {
           label="Selected overview"
           title={featured ? 'Featured work' : 'Portfolio'}
           description="Explore my academic projects, their development processes, technical challenges and my individual contributions."
-        /> : <p className="portfolio-introduction">Explore five academic projects, the skills behind them and my individual contributions. Projects identify any supporting evidence still being prepared.</p>}
+        /> : <p className="portfolio-introduction">Explore {projects.length} academic projects, the skills behind them and my individual contributions. Projects identify any supporting evidence still being prepared.</p>}
         {!featured && (
           <nav className="category-filters" aria-label="Project categories">
             {categories.map((label) => (

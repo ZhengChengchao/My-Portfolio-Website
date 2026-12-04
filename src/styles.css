@@ -1085,17 +1085,22 @@ svg {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   max-width: 1120px;
-  align-items: start;
+  align-items: stretch;
   gap: 16px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+.process-grid[data-count="1"] {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 760px;
+}
+
 .process-card {
   position: relative;
   min-width: 0;
-  padding: 24px;
+  padding: 20px;
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--card);
@@ -1105,7 +1110,7 @@ svg {
   display: grid;
   width: 34px;
   height: 34px;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
   place-items: center;
   border: 1px solid var(--border);
   border-radius: 50%;
@@ -1131,21 +1136,28 @@ svg {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   max-width: 1120px;
-  align-items: start;
+  align-items: stretch;
   gap: 20px;
 }
+
+/* An odd final challenge fills the row; its text keeps a readable line length. */
+.challenge-list > article:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.challenge-list article > h3,
+.challenge-list article > p { max-width: 75ch; }
 
 .challenge-list article {
   min-width: 0;
   overflow-wrap: anywhere;
-  padding: 28px;
+  padding: 20px;
   border: 1px solid var(--border);
   border-radius: 14px;
   background: var(--card);
 }
 
 .challenge-list article > p:first-child {
-  margin: 0 0 14px;
+  margin: 0 0 10px;
   color: var(--accent);
   font-size: 0.62rem;
   font-weight: 600;
@@ -1155,7 +1167,7 @@ svg {
 
 .challenge-list article > strong {
   display: block;
-  margin-top: 24px;
+  margin-top: 16px;
   color: var(--muted);
   font-size: 0.68rem;
   text-transform: uppercase;
@@ -1306,6 +1318,42 @@ svg {
   background: var(--card);
 }
 
+/* Mixed-format artwork keeps its original proportions; software galleries stay unchanged. */
+.artwork-groups { display: grid; gap: 32px; }
+.artwork-group { min-width: 0; }
+.artwork-group > h3 { margin: 0 0 16px; font-family: var(--heading); font-size: 1.15rem; }
+.artwork-group__images { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+/* Widths reflect the original image proportions, balancing landscape and portrait pairs. */
+.artwork-group--identity .artwork-group__images { grid-template-columns: minmax(0, 10fr) minmax(0, 3fr); }
+.artwork-group--graphics .artwork-group__images { grid-template-columns: minmax(0, 16fr) minmax(0, 9fr); }
+.artwork-group--additional .artwork-group__images { grid-template-columns: minmax(0, 1fr); }
+.gallery-outcome { display: grid; gap: 28px; min-width: 0; }
+.final-outcome { width: 100%; min-width: 0; }
+.project-detail .final-outcome > p { max-width: 75ch; }
+/* Travel List's fifth image is a portrait, separate from its four landscape views. */
+.outcome-grid--travel > .outcome-card:last-child {
+  grid-column: 1 / -1;
+  width: min(100%, 320px);
+  justify-self: center;
+}
+.outcome-grid--travel > .outcome-card:last-child img {
+  aspect-ratio: auto;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+@media (max-width: 640px) {
+  .artwork-group .artwork-group__images { grid-template-columns: minmax(0, 1fr); }
+  .gallery-outcome { gap: 20px; }
+}
+.project-detail--artwork .outcome-card img {
+  aspect-ratio: auto;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  background: #f7f0e7;
+}
+
 .outcome-card img,
 .outcome-card__placeholder {
   width: 100%;
@@ -1397,21 +1445,6 @@ svg {
 .resource-card__description { font-size: .82rem; color: var(--muted); line-height: 1.5; }
 .resource-card__arrow { margin-left: auto; padding-left: 8px; color: var(--accent); }
 .resource-grid[data-count="1"] { grid-template-columns: minmax(0, 1fr); max-width: 480px; }
-.process-grid[data-count="1"],
-.challenge-list[data-count="1"] {
-  grid-template-columns: minmax(0, 1fr);
-  max-width: 760px;
-}
-/* Odd counts keep a readable final card centred instead of a narrow orphan. */
-.process-grid[data-count="3"] > :last-child,
-.process-grid[data-count="5"] > :last-child,
-.challenge-list[data-count="3"] > :last-child,
-.challenge-list[data-count="5"] > :last-child {
-  grid-column: 1 / -1;
-  width: 100%;
-  max-width: 760px;
-  justify-self: center;
-}
 .project-detail .detail-content,
 .project-detail .process-card { overflow-wrap: anywhere; }
 .project-detail .detail-content > p { max-width: 80ch; font-size: 0.95rem; line-height: 1.8; }
@@ -1887,14 +1920,6 @@ svg {
     grid-template-columns: 1fr;
   }
 
-  .process-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .challenge-list {
-    grid-template-columns: 1fr;
-  }
-
   .outcome-grid {
     grid-template-columns: 1fr;
     gap: 18px;
@@ -2059,17 +2084,21 @@ svg {
     font-size: 1.28rem;
   }
 
-  .detail-content,
-  .challenge-list article {
+  .detail-content {
     padding: 22px;
   }
 
   .process-grid {
+    grid-template-columns: 1fr;
     gap: 12px;
   }
 
   .process-card {
     padding: 20px;
+  }
+
+  .challenge-list {
+    grid-template-columns: 1fr;
   }
 
   .outcome-grid,

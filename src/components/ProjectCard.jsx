@@ -21,7 +21,7 @@ function ProjectCard({ project }) {
       <div className={`project-card__media ${hasThumbnail ? 'has-image' : ''} ${project.mobile ? 'project-card__media--mobile' : ''}`}>
         {hasThumbnail ? (
           <div className="project-card__preview">
-            {!project.mobile && <div className="project-card__browser" aria-hidden="true">● ● ● <span>Application preview</span></div>}
+            {!project.mobile && <div className="project-card__browser" aria-hidden="true">● ● ● <span>{project.artwork ? 'Design preview' : 'Application preview'}</span></div>}
           <img
             className="project-card__thumbnail"
             src={project.thumbnail.value}
