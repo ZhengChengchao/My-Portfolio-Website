@@ -472,12 +472,11 @@ nourishLink.detail.aiAssistanceAndReferences = readyField('AI assistance and ref
   '[AI USAGE DETAILS NEEDED] Confirm the actual coding tools, prompts and reviewed suggestions used during development. The presence of an AI workflow does not establish coding-assistance history.',
   'Sources: student-supplied NourishLink project write-up and resume contribution summary; repository README and n8n-workflows/README.md at https://github.com/ZhengChengchao/C240_Team5_FA_NourishLink.',
 ], 'list')
-nourishLink.detail.outcome = readyField("Final outcome", [
-  "Our team developed a connected food rescue prototype combining a website, shared database, role-based workflows and AI-assisted automation.",
-  "My main contribution was bringing the different systems together into a working demonstration and improving how users interacted with them.",
-  "The project strengthened my skills in frontend development, database integration, system integration and problem-solving.",
-  "It also taught me the importance of designing systems around user responsibilities, reliable information and clear operational workflows.",
-  "Prototype limitation: NourishLink was developed for an academic demonstration. Its dashboard figures are demonstration data, and the project was not deployed as a real-world food rescue service.",
+nourishLink.detail.outcome = readyField('Final outcome', [
+  "Our team developed a food rescue prototype that connects restaurants, volunteers and community partners through a shared platform. The prototype demonstrates how surplus food can be listed, collected and tracked, supported by automated coordination workflows.",
+  "My main contribution was bringing the website, database and supporting systems together into a working demonstration. I also improved the user interface to make the different workflows easier to understand and use.",
+  "This project strengthened my skills in frontend development, database integration and problem-solving, while showing me the importance of designing technology around real user needs.",
+  "NourishLink remains an academic prototype, and its dashboard figures are demonstration data rather than measured food rescue results.",
 ])
 setScreenshots(nourishLink, [
   'nourishlink-app-emulator.png',
@@ -567,7 +566,11 @@ travelList.detail.challengesAndSolutions = readyField('Challenges and learning',
   { challenge: 'Combining Search, Filters and Sorting', solution: 'The source filters the items by search text and packed status, then sorts a copy. This lets the visible list change without rearranging the stored input order.' },
   { challenge: 'Understanding the Learning App’s Limits', solution: 'Items are stored in memory and reset on refresh. Statistics count list entries rather than total physical quantities. These are current limitations, not claims of persistence or production readiness.' },
 ], 'pairs')
-travelList.detail.outcome = readyField('Final outcome', 'The learning application provides item management, search, filtering, sorting and progress tracking. The five existing screenshots show its empty, populated, filtered, completed and mobile states. It demonstrates React component composition, controlled forms and shared state without a backend.')
+travelList.detail.outcome = readyField('Final outcome', [
+  "The completed application helps users organise their packing lists, search and filter items, and track their packing progress through a simple interface.",
+  "Through this project, I strengthened my understanding of React components, user interactions and managing information across different parts of an application.",
+  "The current version stores packing information during the active session rather than saving it permanently.",
+])
 travelList.detail.aiAssistanceAndReferences = readyField('AI assistance and references', [
   '[AI USAGE DETAILS NEEDED] Add actual tools, prompts and reviewed changes after checking your development history.',
   'Sources: supplied Travel List App write-up; repository README, src/components/App.js, PackingList.js and PackingToolbar.js at https://github.com/ZhengChengchao/Travel-List-App.',
@@ -601,7 +604,11 @@ pokemonCards.detail.challengesAndSolutions = readyField('Challenges and learning
   { challenge: 'Recognising Mobile App Limitations', solution: 'Entries and categories are stored in memory and reset after restart. Online card previews depend on a specific image URL pattern, so image availability and name matching are not guaranteed.' },
 ], 'pairs')
 pokemonCards.detail.liveDemo = pendingField('Mobile application', 'Not available as a browser live demo — mobile application source code, portrait screenshots and the existing demo video are provided.', 'link')
-pokemonCards.detail.outcome = readyField('Final outcome', 'The mobile learning application supports browsing categories, adding, editing and deleting entries, and navigating between screens. Six original portrait screenshots document the collection, forms, category management and delete confirmation. It demonstrates mobile components, forms and navigation; no persistent storage is claimed.')
+pokemonCards.detail.outcome = readyField('Final outcome', [
+  "I developed a mobile application that allows users to organise Pokémon cards into categories and add, edit or remove entries through a simple interface.",
+  "This project helped me gain practical experience in building mobile screens, handling user input and connecting different parts of an application using React Native.",
+  "The current version stores collection information during the active session, so changes are not retained after the application restarts.",
+])
 pokemonCards.detail.aiAssistanceAndReferences = readyField('AI assistance and references', [
   '[AI USAGE DETAILS NEEDED] Confirm actual AI tools, prompts and reviewed changes from the development history.',
   'Sources: supplied Pokémon Cards write-up; C346 Week 5–6 exercises; repository README, Navigation.js, Add.js, Edit.js and reusable card components at https://github.com/ZhengChengchao/PokemonCards.',
@@ -714,10 +721,10 @@ growWithTheFlow.detail.challengesAndSolutions = readyField("Challenges and solut
     "solution": "Some early reference and AI-assisted graphics required further editing before they could fit the campaign's visual identity. I refined shapes, simplified details and adjusted colours in Adobe Illustrator to create a more consistent final result."
   }
 ], "pairs")
-growWithTheFlow.detail.outcome = readyField("Final outcome", [
-  "I completed a visual campaign package that applies one consistent design identity across multiple digital formats.",
-  "The project helped me strengthen my understanding of visual hierarchy, typography, layout, illustration and cross-platform branding.",
-  "It also taught me how to balance creative visuals with clear communication and make design decisions based on the needs of the intended audience."
+growWithTheFlow.detail.outcome = readyField('Final outcome', [
+  "I created a complete visual campaign for the SG Green Plan 2030, including an electronic direct mail design, social media graphics, four webpage designs and a set of chat stickers.",
+  "By applying a consistent colour palette, typography and illustration style, I brought the different materials together under one recognisable campaign identity.",
+  "This project strengthened my skills in visual communication, layout design and branding. It also taught me how to balance creative ideas with clear and accessible messaging for the intended audience.",
 ])
 growWithTheFlow.detail.aiAssistanceAndReferences = readyField("AI assistance and references", [
   "Sources: supplied C257 CA1 and FA presentations and original CA1, CA2 and FA artwork ZIPs.",
