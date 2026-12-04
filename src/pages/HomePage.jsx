@@ -1,16 +1,39 @@
 import { Link } from 'react-router-dom'
 import DeveloperWorkspace from '../components/DeveloperWorkspace.jsx'
-import { projects } from '../data/projects.js'
+import { projects, isFieldReady } from '../data/projects.js'
 import './HomePage.css'
 import { skillGroups } from '../data/skills.js'
 
 
 function SkillPanel({ group }) {
+  // Each published project is shown once per category, using its existing record.
+  const relatedProjects = projects.filter((project) =>
+    group.projectIds.includes(project.id) &&
+    isFieldReady(project.title) && isFieldReady(project.detail.overview) &&
+    isFieldReady(project.detail.technologies),
+  ).slice(0, 3)
+
   return (
     <article className="home-skill">
       <span className="home-skill__symbol" aria-hidden="true">{group.symbol}</span>
       <h3>{group.title}</h3>
       <ul className="home-tags">{group.skills.map((skill) => <li key={skill}>{skill}</li>)}</ul>
+      <div className="home-skill__projects">
+        {relatedProjects.length > 0 ? (
+          <>
+            <h4>Projects demonstrating this skill</h4>
+            <ul>
+              {relatedProjects.map((project) => (
+                <li key={project.id}>
+                  <Link to={`/portfolio/${project.id}`}>
+                    {project.title.value}<span aria-hidden="true">↗</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : <p>No published design project linked yet.</p>}
+      </div>
     </article>
   )
 }

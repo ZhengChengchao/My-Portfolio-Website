@@ -49,6 +49,13 @@
 .home-skill__symbol { display: inline-grid; place-items: center; width: 38px; height: 38px; border: 1px solid #f5a62333; border-radius: 7px; color: var(--accent); background: #f5a62309; font-family: monospace; }
 .home-skill h3 { margin: 22px 0 16px; font-family: var(--heading); font-size: 1.15rem; font-weight: 500; }
 .home-skill .home-tags { margin: 0; }
+.home-skill { min-width: 0; }
+.home-skill__projects { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
+.home-skill__projects h4, .home-skill__projects p { margin: 0 0 12px; color: var(--muted); font-size: .75rem; font-weight: 400; line-height: 1.6; }
+.home-skill__projects ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.home-skill__projects a { display: flex; justify-content: space-between; gap: 12px; padding: 11px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: .8rem; overflow-wrap: anywhere; }
+.home-skill__projects a span { color: var(--accent); }
+.home-skill__projects a:hover { border-color: var(--accent); }
 .home-about { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; margin-top: 30px; border-top: 1px solid var(--border); }
 .home-about > div > p:not(.eyebrow) { color: var(--muted); line-height: 1.85; font-size: .92rem; margin: 0 0 20px; }
 .home-contact { padding: 46px; margin-bottom: 24px; border: 1px solid #4b3b24; border-radius: 14px; background: radial-gradient(ellipse at 100% 0, #f5a6230d, transparent 65%), var(--surface); }

@@ -6,11 +6,39 @@ import { projects, isFieldReady } from '../data/projects.js'
 import { skills } from '../data/skills.js'
 
 const focusAreas = [
-  { number: '01', title: 'Programming', detail: skills.programming.join(' · ') },
-  { number: '02', title: 'Web & Databases', detail: skills.webAndDatabases.join(' · ') },
-  { number: '03', title: 'DevOps & Automation', detail: skills.devopsAndAutomation.join(' · ') },
-  { number: '04', title: 'Design', detail: skills.design.join(' · ') },
+  { number: '01', title: 'Programming', skills: skills.programming },
+  { number: '02', title: 'Web & Databases', skills: skills.webAndDatabases },
+  { number: '03', title: 'DevOps & Automation', skills: skills.devopsAndAutomation },
+  { number: '04', title: 'Design', skills: skills.design },
 ]
+
+// Match explicit technology names only, rather than guessing from a project type.
+const normaliseTechnology = (name) => name.toLowerCase().replaceAll(' ', '')
+
+function SkillEvidence({ skill }) {
+  const matchingProjects = projects.filter((project) =>
+    isFieldReady(project.title) && isFieldReady(project.detail.technologies) &&
+    project.detail.technologies.value.some((technology) =>
+      normaliseTechnology(technology) === normaliseTechnology(skill) ||
+      (skill === 'HTML/CSS' && ['HTML', 'CSS'].every((name) => project.detail.technologies.value.includes(name))) ||
+      (skill === 'PostgreSQL' && technology === 'Supabase PostgreSQL') ||
+      (skill === 'Supabase' && technology === 'Supabase PostgreSQL'),
+    ),
+  )
+
+  return (
+    <li>
+      <h4>{skill}</h4>
+      {matchingProjects.length > 0 ? (
+        <ul className="skill-project-links" aria-label={`${skill} projects`}>
+          {matchingProjects.map((project) => (
+            <li key={project.id}><Link to={`/portfolio/${project.id}`}>{project.title.value}</Link></li>
+          ))}
+        </ul>
+      ) : <p>Coursework and practice; project evidence not yet linked.</p>}
+    </li>
+  )
+}
 
 function Monogram({ compact = false }) {
   return (
@@ -222,7 +250,7 @@ export function Skills() {
             <p className="focus-card__number">{area.number}</p>
             <div>
               <h3>{area.title}</h3>
-              <p>{area.detail}</p>
+              <ul className="skill-evidence">{area.skills.map((skill) => <SkillEvidence key={skill} skill={skill} />)}</ul>
             </div>
             <span className="focus-card__mark" aria-hidden="true">+</span>
           </article>
@@ -254,20 +282,14 @@ export function About() {
             <span> shaped by creativity.</span>
           </h2>
           <p>
-            I am an Information Technology student developing my skills and experience
-            towards becoming a full-stack developer. I enjoy combining technical
-            problem-solving with creativity to develop practical and meaningful digital
-            solutions.
+            I enjoy understanding how an application works, from the interface people
+            use to the logic and data behind it. Through academic projects, I am
+            developing my approach to solving problems, working with others and
+            improving practical digital solutions.
           </p>
-          <ul className="about__facts" aria-label="Education overview">
-            <li><span>School</span> Republic Polytechnic</li>
-            <li><span>Course</span> Diploma in Information Technology (in progress)</li>
-            <li><span>Major</span> Full Stack Development</li>
+          <ul className="about-skill-tags" aria-label="Development interests">
+            {['Full-Stack Development', 'Web Applications', 'Databases', 'Cloud & Automation'].map((tag) => <li key={tag}>{tag}</li>)}
           </ul>
-          <a className="text-link" href="#skills">
-            Explore my focus areas
-            <span aria-hidden="true">↑</span>
-          </a>
           </div>
         </div>
       </div>

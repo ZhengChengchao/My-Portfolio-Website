@@ -212,7 +212,7 @@ function DemoVideo({ field, projectTitle }) {
   const isMp4 = /\.mp4(?:[?#]|$)/i.test(field.value)
 
   return (
-    <article className="resource-card">
+    <article className="resource-card resource-card--video">
       <h3>Demo Video</h3>
       {youtubeId ? (
         <iframe
